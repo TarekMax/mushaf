@@ -312,6 +312,8 @@ body.zen #zenX:hover,body.zen #zenX:focus-visible{opacity:1}
 .pgsura{display:block;text-align:center;margin:14px auto 8px;padding:6px 18px;max-width:360px;border-radius:999px;background:color-mix(in srgb,var(--band) 70%,transparent);border:1.5px solid color-mix(in srgb,var(--gold) 60%,transparent);font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:15px;color:var(--bandInk);text-align-last:center}
 .pgbasm{display:block;text-align:center;text-align-last:center;margin:4px 0 8px}
 .pgfoot{display:flex;justify-content:center;margin:14px 0 0}
+.pgnav{display:flex;justify-content:space-between;gap:16px;max-width:420px;margin:18px auto 0;padding:0 8px}
+.pgnav .ib{width:64px;height:52px;flex:0 0 64px;border-radius:16px}
 .pgfoot span{min-width:54px;padding:4px 14px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--gold) 65%,transparent);text-align:center;font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:14px;color:var(--bandInk);background:color-mix(in srgb,var(--band) 55%,transparent)}
 :root[data-read=night] .pgfoot span,:root[data-read=night] .pgsura{color:var(--gold)}
 /* ===== صفحات مصحف المدينة بخطوط مجمع الملك فهد (QCF4): ١٥ سطرًا كالمطبوع ===== */
@@ -321,7 +323,9 @@ body.zen #zenX:hover,body.zen #zenX:focus-visible{opacity:1}
 .orn.page.qcfp::after{display:none}
 .orn.page.qcfp::before{display:block;inset:0 auto 0 0;width:12px;-webkit-mask-box-image:none;background:linear-gradient(to right,rgba(0,0,0,.16),rgba(0,0,0,.05) 1px,transparent 2px,rgba(0,0,0,.12) 3px,transparent 4px,rgba(0,0,0,.10) 6px,transparent 7px,rgba(0,0,0,.07) 9px,transparent 12px);border-radius:3px 0 0 3px}
 body.zen .orn.page.qcfp{padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 10px max(22px,env(safe-area-inset-left));display:flex;flex-direction:column;justify-content:center}
-.qp{container-type:inline-size;max-width:min(100%,640px,calc((100dvh - 110px)*.66));margin:0 auto;direction:rtl;color:var(--ink);line-height:normal}
+body.zen .orn.page.qcfp>#verses{width:100%}
+body.zen .qp{max-width:min(100%,calc((100dvh - 96px) / 1.54))}
+.qp{container-type:inline-size;width:100%;max-width:min(100%,640px,calc((100dvh - 110px)*.66));margin:0 auto;direction:rtl;color:var(--ink);line-height:normal}
 .qp .qln{--qs:calc(100cqw / 16.8);--qh:calc(var(--qs) * 1.72);font-size:var(--qs);font-feature-settings:normal;min-height:calc(var(--qh) * 15)}
 @supports not (width:1cqw){.qp .qln{--qs:calc((min(100vw,640px) - 76px) / 16.8)}}
 .qp .ql{direction:rtl;unicode-bidi:bidi-override;white-space:nowrap;text-align:justify;text-align-last:justify;height:var(--qh);line-height:var(--qh);overflow:visible}
@@ -331,9 +335,9 @@ body.zen .orn.page.qcfp{padding:max(10px,env(safe-area-inset-top)) max(12px,env(
 .qp .ql .e{color:color-mix(in srgb,var(--ink) 78%,var(--gold))}
 .qp .qbs{font-family:"QCF4_Hafs_01";text-align:center;text-align-last:center}
 .qp .qsh{display:flex;align-items:center}
-.qsf{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;width:100%;height:calc(var(--qh) * .86);box-sizing:border-box;border:2px solid var(--bandInk);outline:1px solid color-mix(in srgb,var(--bandInk) 70%,transparent);outline-offset:2px;background:var(--band);overflow:hidden}
+.qsf{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;width:100%;height:calc(var(--qh) * .96);box-sizing:border-box;border:2px solid var(--bandInk);outline:1px solid color-mix(in srgb,var(--bandInk) 70%,transparent);outline-offset:2px;background:var(--band);overflow:hidden}
 .qsf::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bandInk);opacity:.32;-webkit-mask:var(--qpat) center/auto 100% repeat-x;mask:var(--qpat) center/auto 100% repeat-x}
-.qsn{font-family:"QCF4_QBSML";font-size:1.42em;line-height:1;height:80%;display:flex;align-items:center;padding:0 .7em;background:var(--page);border:1.5px solid var(--bandInk);border-radius:50% / 50%;color:var(--ink);text-align-last:auto}
+.qsn{font-family:"QCF4_QBSML";font-size:1.05em;line-height:1;height:84%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 1.1em;background:var(--page);border:1.5px solid var(--bandInk);border-radius:999px;color:var(--ink);text-align-last:auto}
 .qhd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:400 15px/1.5 "Amiri",serif;color:var(--mute);padding:0 2px 8px}
 .qft{text-align:center;font:400 15px/1.4 "Amiri",serif;color:var(--mute);margin-top:6px}
 :root{--qpat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M20 3l5 12 12 5-12 5-5 12-5-12-12-5 12-5z'/%3E%3Ccircle cx='20' cy='20' r='4.5'/%3E%3Cpath d='M0 0l8 8M40 0l-8 8M0 40l8-8M40 40l-8-8'/%3E%3C/g%3E%3C/svg%3E")}
@@ -367,7 +371,7 @@ body.zen .orn.page.qcfp{padding:max(10px,env(safe-area-inset-top)) max(12px,env(
 /* تقليب كالورق الحقيقي */
 .pfst{position:fixed;z-index:4;overflow:hidden;pointer-events:none;contain:strict}
 .pfl{position:absolute;inset:0;overflow:hidden;background:var(--page)}
-.pfl>.orn{position:absolute;left:0;margin:0!important;box-sizing:border-box}
+.pfl>.orn{position:absolute;left:0;margin:0!important;box-sizing:border-box;will-change:transform;transform:translateZ(0);backface-visibility:hidden}
 .pfb{position:absolute;inset:0;overflow:hidden;background:color-mix(in srgb,var(--page) 90%,var(--soft))}
 .pfw{position:absolute;inset:0;filter:drop-shadow(0 0 9px rgba(0,0,0,.28))}
 .pfband{position:absolute;left:0;will-change:transform}
@@ -494,7 +498,8 @@ main:has(#v-home.on){padding-top:10px}
   <div class="qt flow" id="verses"></div>
   </div>
   <div class="pgfoot" id="pgFoot" hidden><span id="pgNo"></span></div>
-  <div class="row" style="justify-content:center;margin-top:24px"><button class="btn pri" id="nextS2">السورة التالية</button></div>
+  <div class="row" id="nextRow" style="justify-content:center;margin-top:24px"><button class="btn pri" id="nextS2">السورة التالية</button></div>
+  <div class="pgnav" id="pgNav" hidden><button class="ib" id="pgNextB" aria-label="الصفحة التالية" title="الصفحة التالية"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d='M9 6l6 6-6 6'/></svg></button><button class="ib" id="pgPrevB" aria-label="الصفحة السابقة" title="الصفحة السابقة"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d='M15 6l-6 6 6 6'/></svg></button></div>
   <button id="zenX" aria-label="الخروج من ملء الشاشة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
 </section>
 
@@ -933,11 +938,11 @@ async function openPage(p,hl){
   const box=$('#verses');box.className='qt pg'+(S.hide?' hide':'');
   box.innerHTML=pageInner(p);
   $('#pgFoot').hidden=qp;$('#pgNo').textContent=ar(p);
-  if(qp)for(const n of[p+1,p-1,p+2])qLoad(n).catch(()=>{});
+  if(qp)for(const n of[p+1,p-1,p+2,p-2])qLoad(n).catch(()=>{});
   delete box.dataset.tj;applyTj();
   $('#hideBtn').setAttribute('aria-pressed',S.hide);$('#hideBtn').classList.toggle('on',!!S.hide);$('#hideHint').hidden=!S.hide;
   $('#prevS').disabled=p===1;$('#nextS').disabled=$('#nextS2').disabled=p===604;
-  $('#nextS2').textContent='الصفحة التالية';
+  $('#nextRow').hidden=true;$('#pgNav').hidden=false;$('#pgNextB').disabled=p===604;$('#pgPrevB').disabled=p===1;
   $('#pgBtn').title='عرض السور';$('#pgBtn').classList.add('on');
   S.last={s:first.s,a:first.a};save();
   if(pfAfter){const f=pfAfter;pfAfter=null;requestAnimationFrame(()=>requestAnimationFrame(f))}else if(flipIn)flipInAnim();else if(!flipBusy)oReset(PF());
@@ -1071,7 +1076,7 @@ async function openSura(s,a){
   delete box.dataset.tj;applyTj();
   $('#hideBtn').setAttribute('aria-pressed',S.hide);$('#hideBtn').classList.toggle('on',!!S.hide);$('#hideHint').hidden=!S.hide;
   $('#prevS').disabled=s===1;$('#nextS').disabled=$('#nextS2').disabled=s===114;
-  $('#nextS2').textContent='السورة التالية';$('#infoBtn').hidden=false;$('#verses').classList.remove('pg');PF().classList.remove('qcfp');$('#tjBtn').hidden=false;$('#pgFoot').hidden=true;$('#pgBtn').title='عرض الصفحات';$('#pgBtn').classList.remove('on');
+  $('#nextS2').textContent='السورة التالية';$('#nextRow').hidden=false;$('#pgNav').hidden=true;$('#infoBtn').hidden=false;$('#verses').classList.remove('pg');PF().classList.remove('qcfp');$('#tjBtn').hidden=false;$('#pgFoot').hidden=true;$('#pgBtn').title='عرض الصفحات';$('#pgBtn').classList.remove('on');
   if(!S.last||S.last.s!==s){S.last={s,a:a||1};save();}
   requestAnimationFrame(()=>{const el=a&&a>1&&$('#a-'+a);if(el){el.scrollIntoView({block:'center'});el.classList.add('sel');setTimeout(()=>el.classList.remove('sel'),2200)}else scrollTo(0,0)});
 }
@@ -1723,6 +1728,7 @@ $('#shMark').onclick=()=>{const i=S.marks.findIndex(m=>m.s===cur&&m.a===selA);if
 $('#shLast').onclick=()=>{S.last={s:cur,a:selA};save();toast('تم تحديد موضع القراءة');closeSheet()};
 $('#shCopy').onclick=async()=>{const v=Q[cur-1].verses[selA-1];try{await navigator.clipboard.writeText(`${v.text} ﴿${ar(selA)}﴾\n[${ref(cur,selA)}]`);toast('تم النسخ')}catch(e){toast('النسخ غير متاح هنا')}closeSheet()};
 $('#prevS').onclick=()=>curPage?flip(-1):go('s-'+(cur-1));$('#nextS').onclick=()=>curPage?flip(1):go('s-'+(cur+1));$('#nextS2').onclick=()=>curPage?(scrollTo(0,0),flip(1)):go('s-'+(cur+1));
+$('#pgNextB').onclick=()=>{if(curPage){scrollTo(0,0);flip(1)}};$('#pgPrevB').onclick=()=>{if(curPage){scrollTo(0,0);flip(-1)}};
 $('#fsUp').onclick=()=>setFs(2);
 $('#fsDn').onclick=()=>setFs(-2);
 for(const id of ['#fsRange','#fsRange2']){$(id).oninput=e=>{S.fs=+e.target.value;applyFs()};$(id).onchange=()=>save()}
