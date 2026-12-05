@@ -1,5 +1,5 @@
 // عامل الخدمة: يجعل التطبيق يعمل بدون إنترنت بعد أول فتح
-const VERSION = 'v33';
+const VERSION = 'v34';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1'; // نص المصحف والتفسير والترجمات والخطوط (لا تتغير)
 const SHELL_FILES = ['./', './index.html', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.png'];
@@ -30,6 +30,20 @@ self.addEventListener('fetch', e => {
         if (hit) return hit;
         const res = await fetch(req);
         if (res.ok || res.type === 'opaque') c.put(req, res.clone());
+        return res;
+      })
+    );
+    return;
+  }
+
+  // ملفات البيانات ذات الإصدار (data/...?v=N): من الذاكرة أولًا، وتتجدد بتغيير رقم الإصدار
+  if (url.origin === location.origin && url.pathname.includes('/data/') && url.searchParams.has('v')) {
+    e.respondWith(
+      caches.open(DATA).then(async c => {
+        const hit = await c.match(req);
+        if (hit) return hit;
+        const res = await fetch(req);
+        if (res.ok) c.put(req, res.clone());
         return res;
       })
     );
