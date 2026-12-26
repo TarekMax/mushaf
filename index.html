@@ -533,6 +533,9 @@ input[type=checkbox].chk:checked::after{inset-inline-start:21px}
 
 @media(min-width:900px){.sky{margin:-6px 0 0;border-radius:26px;height:330px}.sky::after{display:none}.strip{margin:-34px auto 20px;max-width:720px}}
 @media(max-width:339px){.qgrid svg.tl2{width:52px;height:57px}}
+/* عنوان الصفحة التي تجمع سورتين */
+.rhead2 .cart .nm,.cart-in .nm{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.cart.two .cart-in{padding:6px 30px}.cart.two .cart-in::before,.cart.two .cart-in::after{display:none}.cart.two .nm{font-size:clamp(17px,5.2vw,26px)!important}
 </style>
 </head>
 <body>
@@ -708,7 +711,7 @@ input[type=checkbox].chk:checked::after{inset-inline-start:21px}
 </section>
 <section id="v-hadith">
   <h2>الأحاديث النبوية</h2>
-  <div class="row" style="margin-bottom:12px"><div class="seg" id="hdSeg" style="width:100%"><button data-k="nawawi" class="on">الأربعون النووية</button><button data-k="qudsi">القدسية</button><button data-k="bukhari">البخاري</button><button data-k="muslim">مسلم</button></div></div>
+  <div class="row" style="margin-bottom:12px"><div class="seg" id="hdSeg" style="width:100%"><button data-k="nawawi" class="on">النووية</button><button data-k="qudsi">القدسية</button><button data-k="bukhari">البخاري</button><button data-k="muslim">مسلم</button></div></div>
   <div id="hdBox"></div>
   <p class="src">المصدر: نصوص الكتب من مشروع hadith-api المفتوح (fawazahmed0) — ترقيم الأحاديث بحسب الطبعات المشهورة.</p>
 </section>
@@ -802,7 +805,7 @@ try{S=Object.assign({},def,JSON.parse(localStorage.getItem('mushaf1')||'{}'))}ca
 if(!S.pgDef){S.pgDef=1;if(!S.lang)S.pg=true;if(!S.flip)S.flip='curl'}
 if(!S.pgDef2){S.pgDef2=1;S.pgStyle='qcf';if(!S.lang)S.pg=true;if(!S.flip)S.flip='curl'}
 const APP=typeof window.WasilaAndroid!=='undefined';
-const syncApp=()=>{if(APP)try{WasilaAndroid.sync(JSON.stringify({city:S.city,custom:S.custom,method:S.method,asr:S.asr,adOn:S.adOn,adP:S.adP,adV:S.adV||'refaat',pre:!!S.pre,wStyle:S.wStyle||'solid'}))}catch(e){}};
+const syncApp=()=>{if(APP)try{WasilaAndroid.sync(JSON.stringify({city:S.city,custom:S.custom,method:S.method,asr:S.asr,adOn:S.adOn,adP:S.adP,adV:S.adV||'refaat',pre:!!S.pre,wStyle:S.wStyle||'solid',th:S.th||''}))}catch(e){}};
 const save=()=>{try{localStorage.setItem('mushaf1',JSON.stringify(S))}catch(e){}syncApp()};
 const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1800)};
 const juzOf=(s,a)=>{let j=1;JUZ.forEach((p,i)=>{if(s>p[0]||(s===p[0]&&a>=p[1]))j=i+1});return j};
@@ -1074,7 +1077,7 @@ async function openPage(p,hl){
   const i=fIdx(P[p-1][0],P[p-1][1]),j=p<604?fIdx(P[p][0],P[p][1]):FLAT.length;
   const first=FLAT[i];cur=first.s;const c=Q[cur-1];
   const surs=[...new Set(FLAT.slice(i,j).map(v=>v.s))];
-  $('#rName').textContent=surs.map(x=>'سورة '+Q[x-1].name).join(' · ');document.title='صفحة '+p+' — الوسيلة';
+  $('#rName').textContent=surs.length>1?surs.map(x=>Q[x-1].name).join(' · '):'سورة '+Q[surs[0]-1].name;$('#rName').closest('.cart').classList.toggle('two',surs.length>1);document.title='صفحة '+p+' — الوسيلة';
   $('#rMeta').textContent=`الصفحة ${ar(p)} من ٦٠٤ · الجزء ${ar(juzOf(first.s,first.a))}`;
   $('#basm').hidden=true;$('#basm').textContent='';$('#infoBtn').hidden=false;
   applyFs();
@@ -1200,7 +1203,7 @@ function flip(dir){
 /* ---------- reader ---------- */
 async function openSura(s,a){
   s=Math.min(114,Math.max(1,s));cur=s;const c=Q[s-1];
-  $('#rName').textContent='سورة '+c.name;document.title=c.name+' — الوسيلة';
+  $('#rName').textContent='سورة '+c.name;$('#rName').closest('.cart').classList.remove('two');document.title=c.name+' — الوسيلة';
   $('#rMeta').textContent=`${c.type==='meccan'?'مكية':'مدنية'} · ${ar(c.total_verses)} آية · الجزء ${ar(juzOf(s,1))}`;
   $('#basm').textContent=(s!==1&&s!==9)?Q[0].verses[0].text:'';
   $('#basm').className='qt basm';$('#basm').hidden=(s===1||s===9);
