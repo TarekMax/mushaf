@@ -352,9 +352,10 @@ body.zen .qp .qln.q12{flex:1 1 auto;max-height:calc(var(--qh) * 15 * 1.45)}
 .orn.page.qcfp:has(.qp.qL){padding-left:14px;padding-right:24px}
 /* عرض الصفحتين */
 body.zen.spread .orn.page.qcfp,body.zen.spread .orn.page.qcfp.blue,body.zen.spread .orn.page.qcfp:has(.qp.qL){padding:max(6px,env(safe-area-inset-top)) 14px max(4px,env(safe-area-inset-bottom))}
-body.zen.spread .orn.page.qcfp::before{display:none}
-body.zen.spread #v-read{max-width:none}
-body.zen.spread .orn.page.qcfp:not(.blue) .spr{gap:36px}
+body.spread:not(.zen) .orn.page.qcfp,body.spread:not(.zen) .orn.page.qcfp.blue,body.spread:not(.zen) .orn.page.qcfp:has(.qp.qL){padding:12px 14px 10px}
+body.spread .orn.page.qcfp:has(.spr)::before{display:none}
+body.spread #v-read:has(.spr){max-width:none}
+body.spread .orn.page.qcfp:not(.blue) .spr{gap:36px}
 .spr{display:flex;direction:rtl;justify-content:center;width:100%;height:100%;position:relative}
 .spr>.qp{flex:0 1 50%;margin:0;min-width:0}
 .spr::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:46px;transform:translateX(-50%);pointer-events:none;background:linear-gradient(to right,transparent,rgba(0,0,0,.07) 40%,rgba(0,0,0,.2) 50%,rgba(0,0,0,.07) 60%,transparent)}
@@ -1149,7 +1150,7 @@ function flipInAnim(){const dir=flipIn;flipIn=0;const el=PF();if(!dir||RM.matche
   requestAnimationFrame(()=>requestAnimationFrame(()=>{oSet(el,0,-dir,0,'transform .42s cubic-bezier(.2,.75,.3,1),--shade .42s');setTimeout(()=>{oReset(el);flipBusy=false},450)}))}
 const PF=()=>$('#verses').closest('.orn')||$('#verses');
 /* عرض صفحتين متقابلتين (كمبيوتر/تابلت بالعرض في ملء الشاشة): الفردية يمين والزوجية شمال، والتقليب صفحتين صفحتين */
-const SPR=()=>document.body.classList.contains('zen')&&qOn()&&innerWidth>innerHeight&&innerWidth>=900&&innerHeight>=560;
+const SPR=()=>qOn()&&innerWidth>innerHeight&&innerWidth>=900&&innerHeight>=560;
 const sBase=p=>p%2?p:p-1,pTo=dir=>SPR()?sBase(curPage)+2*dir:curPage+dir;
 const pReady=np=>qReady(np)&&(!SPR()||np>=604||qReady(np+1)),pLoad=np=>Promise.all([qLoad(np),SPR()&&np<604?qLoad(np+1):0]);
 function pageView(p){if(!SPR())return pageInner(p);const b=sBase(p);return `<div class="spr">${pageInner(b)}${b<604?pageInner(b+1):''}</div>`}
@@ -1189,10 +1190,10 @@ function pfOpen(dir,th0){if(SPR())return spOpen(dir);
   fsh.style.background='linear-gradient(to right,rgba(0,0,0,.24),rgba(0,0,0,.06) 7%,rgba(255,255,255,.38) 20%,rgba(255,255,255,.1) 55%,rgba(0,0,0,.12))';
   return PFS={st,lf,fb,bsh,fsh,W,H,th0,dir,np,t:dir>0?0:1}}
 // تقليب ورقة في عرض الصفحتين: الورقة تلف حوالين كعب المصحف في النص (المصحف العربي: التالية = الورقة الشمال تروح يمين)
-function spOpen(dir){const np=pTo(dir),real=PF(),r=real.getBoundingClientRect(),W=r.width,H=Math.min(innerHeight,r.height),hw=W/2;
+function spOpen(dir){const np=pTo(dir),real=PF(),r=real.getBoundingClientRect(),W=r.width,S0=Math.max(0,r.top),H=Math.max(1,Math.min(innerHeight,r.bottom)-S0),Y=r.top-S0,hw=W/2;
   const st=pfE('pfst spst'+(real.classList.contains('qcfp')?' qcfp':'')+(real.classList.contains('blue')?' blue':''));
-  st.style.cssText=`left:${r.left}px;top:${Math.max(0,r.top)}px;width:${W}px;height:${H}px;perspective:${Math.round(W*2.2)}px`;
-  const mk=(inner,x,cls,css)=>{const f=pfE(cls,css),c=pfClone(real,inner);c.style.cssText=`position:absolute;top:0;left:${x}px;width:${W}px;height:${H}px;margin:0`;f.appendChild(c);return f};
+  st.style.cssText=`left:${r.left}px;top:${S0}px;width:${W}px;height:${H}px;perspective:${Math.round(W*2.2)}px`;
+  const mk=(inner,x,cls,css)=>{const f=pfE(cls,css),c=pfClone(real,inner);c.style.cssText=`position:absolute;top:${Y}px;left:${x}px;width:${W}px;height:${r.height}px;margin:0`;f.appendChild(c);return f};
   const oldIn=$('#verses').innerHTML,newIn=pageView(np),fwd=dir>0;
   // تحت: الصفحتين الجداد، وفوقهم نص الصفحة القديمة اللي لسه ما اتغطاش
   const base=mk(newIn,0,'sph',`left:0;width:${W}px`),keep=mk(oldIn,fwd?-hw:0,'sph',`left:${fwd?hw:0}px;width:${hw}px`);
