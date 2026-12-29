@@ -356,6 +356,8 @@ body.spread:not(.zen) .orn.page.qcfp,body.spread:not(.zen) .orn.page.qcfp.blue,b
 body.spread .orn.page.qcfp:has(.spr)::before{display:none}
 body.spread #v-read:has(.spr){max-width:none}
 body.spread .orn.page.qcfp:not(.blue) .spr{gap:36px}
+body.spread:not(.zen) .orn.page.qcfp.blue .spr>.qp{max-width:min(50%,calc((var(--sprH,700px) - 64px) * .677))}
+body.spread:not(.zen) .orn.page.qcfp:not(.blue) .spr>.qp{max-width:min(50%,calc((var(--sprH,700px) - 60px) / 1.536))}
 .spr{display:flex;direction:rtl;justify-content:center;width:100%;height:100%;position:relative}
 .spr>.qp{flex:0 1 50%;margin:0;min-width:0}
 .spr::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:46px;transform:translateX(-50%);pointer-events:none;background:linear-gradient(to right,transparent,rgba(0,0,0,.07) 40%,rgba(0,0,0,.2) 50%,rgba(0,0,0,.07) 60%,transparent)}
@@ -1117,7 +1119,7 @@ async function openPage(p,hl){
   $('#basm').hidden=true;$('#basm').textContent='';$('#infoBtn').hidden=false;
   applyFs();
   const box=$('#verses');box.className='qt pg'+(S.hide?' hide':'');
-  box.innerHTML=pageView(p);if(qp&&window.WBlue){WBlue.fit(box);WBlue.zfit()}
+  box.innerHTML=pageView(p);sprFit();if(qp&&window.WBlue){WBlue.fit(box);WBlue.zfit()}
   $('#pgFoot').hidden=qp;$('#pgNo').textContent=ar(p);
   if(qp)for(const n of[p+1,p-1,p+2,p-2,p+3,p-3])qLoad(n).catch(()=>{});
   delete box.dataset.tj;applyTj();
@@ -1155,8 +1157,11 @@ const sBase=p=>p%2?p:p-1,pTo=dir=>SPR()?sBase(curPage)+2*dir:curPage+dir;
 const pReady=np=>qReady(np)&&(!SPR()||np>=604||qReady(np+1)),pLoad=np=>Promise.all([qLoad(np),SPR()&&np<604?qLoad(np+1):0]);
 function pageView(p){if(!SPR())return pageInner(p);const b=sBase(p);return `<div class="spr">${pageInner(b)}${b<604?pageInner(b+1):''}</div>`}
 let sprOn=false;
-function sprSync(){const s=SPR();document.body.classList.toggle('spread',s);if(s===sprOn)return false;sprOn=s;return true}
-addEventListener('resize',()=>{clearTimeout(sprSync.t);sprSync.t=setTimeout(()=>{if(sprSync()&&curPage&&!flipBusy)openPage(curPage)},200)});
+// العرض العادي: نصغّر الصفحتين على قد المساحة اللي تحت أزرار البرنامج فيبانوا كاملين من غير تمرير
+function sprFit(){const R=document.documentElement;if(!SPR()||document.body.classList.contains('zen')){R.style.removeProperty('--sprH');return}
+  const o=PF();if(!o)return;const top=o.getBoundingClientRect().top+scrollY;R.style.setProperty('--sprH',Math.max(320,innerHeight-top-24)+'px')}
+function sprSync(){const s=SPR();document.body.classList.toggle('spread',s);sprFit();if(s===sprOn)return false;sprOn=s;return true}
+addEventListener('resize',()=>{clearTimeout(sprSync.t);sprSync.t=setTimeout(()=>{if(sprSync()&&curPage&&!flipBusy)openPage(curPage);else if(window.WBlue&&$('#verses .qp'))WBlue.fit($('#verses'))},200)});
 const pfE=(c,css)=>{const e=document.createElement('div');e.className=c;if(css)e.style.cssText=css;return e};
 function tjFill(box){ // ألوان التجويد للصفحة المؤقتة من الذاكرة إن كانت محمّلة
   const m=tjMode();box.classList.remove('tjon','tjhov');if(m==='off'||S.hide||box.querySelector('.qp'))return;let ok=true;
