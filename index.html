@@ -356,6 +356,23 @@ body.spread:not(.zen) .orn.page.qcfp,body.spread:not(.zen) .orn.page.qcfp.blue,b
 body.spread .orn.page.qcfp:has(.spr)::before{display:none}
 body.spread #v-read:has(.spr){max-width:none}
 body.spread .orn.page.qcfp:not(.blue) .spr{gap:36px}
+/* عرض الصفحتين في العرض العادي: المصحف ياخد الشاشة — نخفي هيدر البرنامج وبرواز اسم السورة،
+   وأزرار القراءة تبقى عمود رفيع على جنب، وأسهم التقليب في الركنين اللي تحت */
+body.spread:not(.zen):has(#v-read.on .spr) header.top,body.spread:not(.zen):has(#v-read.on .spr) #v-read .rhead2,body.spread:not(.zen):has(#v-read.on .spr) #v-read .rhead{display:none!important}
+body.spread:not(.zen):has(#v-read.on .spr) nav.tabs{position:fixed;left:max(10px,env(safe-area-inset-left));right:auto;top:50%;bottom:auto;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;width:66px;padding:6px 0;border:0;border-radius:18px;background:var(--paper);box-shadow:0 4px 18px rgb(0 0 0/.12);z-index:6}
+body.spread:not(.zen):has(#v-read.on .spr) nav.tabs a{flex-direction:column;gap:3px;padding:9px 2px;min-height:0;font-size:11px;justify-content:center}
+body.spread:not(.zen):has(#v-read.on .spr) nav.tabs a svg{width:22px;height:22px}
+body.spread:not(.zen):has(#v-read.on .spr) nav.tabs a.on::before{top:auto;left:0;width:4px;height:30px;border-radius:0 6px 6px 0}
+body.spread:not(.zen):has(#v-read.on .spr) main{padding:6px max(84px,calc(env(safe-area-inset-right) + 74px)) 0 max(84px,calc(env(safe-area-inset-left) + 74px))}
+body.spread:not(.zen):has(#v-read.on .spr) #v-read .orn.page{margin:0}
+body.spread:not(.zen):has(#v-read.on .spr) #v-read .orn.page.blue{box-shadow:none;background:transparent}
+body.spread:not(.zen):has(#v-read.on .spr) #v-read .tbar{position:fixed;right:max(10px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);flex-direction:column;margin:0;padding:6px;gap:4px;z-index:6;box-shadow:0 4px 18px rgb(0 0 0/.12)}
+body.spread:not(.zen):has(#v-read.on .spr) #v-read .tbar>.ib,body.spread:not(.zen):has(#v-read.on .spr) #v-read .tbar>label.ib{width:42px;height:42px;min-height:42px;flex:none}
+body.spread:not(.zen):has(#v-read.on .spr) main{max-width:none}
+body.spread:not(.zen):has(#v-read.on .spr) #rset{position:fixed;right:80px;top:50%;z-index:7;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px;margin:0}
+body.spread:not(.zen):has(#v-read.on .spr) #pgNav{position:fixed;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));max-width:none;margin:0;padding:0 max(14px,env(safe-area-inset-left));z-index:5;pointer-events:none}
+body.spread:not(.zen):has(#v-read.on .spr) #pgNav .ib{pointer-events:auto;width:50px;height:50px;flex:0 0 50px;margin:0 8px;border-radius:50%;background:color-mix(in srgb,var(--paper) 88%,transparent);box-shadow:0 2px 10px rgb(0 0 0/.12)}
+body.spread:not(.zen):has(#v-read.on .spr) #pgNav{padding-right:max(14px,env(safe-area-inset-right))}
 body.spread:not(.zen) .orn.page.qcfp.blue .spr>.qp{max-width:min(50%,calc((var(--sprH,700px) - 64px) * .677))}
 body.spread:not(.zen) .orn.page.qcfp:not(.blue) .spr>.qp{max-width:min(50%,calc((var(--sprH,700px) - 60px) / 1.536))}
 .spr{display:flex;direction:rtl;justify-content:center;width:100%;height:100%;position:relative}
