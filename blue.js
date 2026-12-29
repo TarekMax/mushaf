@@ -187,9 +187,9 @@ function zfit(){const R=document.documentElement;if(!document.body.classList.con
  R.style.setProperty('--bfz',url(frame(PAL[n],H)))}
 addEventListener('resize',()=>{clearTimeout(zfit.t);zfit.t=setTimeout(zfit,150)});
 // ضمان أخير: لو بقي أي سطر أعرض من مساحته يصغر خط الصفحة كلها بالقدر اللازم
-function fit(root){scale();const q=root.querySelector('.qln');if(!q)return 1;q.style.removeProperty('--fit');let m=1;const r=document.createRange();
+function fit(root){scale();let M=1;root.querySelectorAll('.qln').forEach(q=>{q.style.removeProperty('--fit');let m=1;const r=document.createRange();
  q.querySelectorAll('.ql:not(.qsh)').forEach(l=>{r.selectNodeContents(l);const b=l.clientWidth;if(b)m=Math.max(m,r.getBoundingClientRect().width/b)});
- if(m>1.012)q.style.setProperty('--fit',(1/m).toFixed(4));return m}
+ if(m>1.012)q.style.setProperty('--fit',(1/m).toFixed(4));M=Math.max(M,m)});return M}
 const ORD='الأول الثاني الثالث الرابع الخامس السادس السابع الثامن التاسع العاشر'.split(' '),TEN=['','','العشرون','الثلاثون'];
 const juzName=n=>n<=10?ORD[n-1]:n<20?(n===11?'الحادي':n===12?'الثاني':ORD[n-11])+' عشر':n%10?(n%10===1?'الحادي':ORD[n%10-1])+' و'+TEN[n/10|0]:TEN[n/10];
 // يغلّف سطور الصفحة بالإطار والرأس وعلامة الحزب. next = بداية الصفحة التالية [سورة، آية]

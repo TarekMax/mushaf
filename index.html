@@ -350,6 +350,19 @@ body.zen .qp .qln.q12{flex:1 1 auto;max-height:calc(var(--qh) * 15 * 1.45)}
 .qR .qft .qsd{right:2px}.qR .qft .qsd::before{background:linear-gradient(to right,transparent 50%,currentColor 50%)}
 .qL .qft .qsd{left:2px}.qL .qft .qsd::before{background:linear-gradient(to left,transparent 50%,currentColor 50%)}
 .orn.page.qcfp:has(.qp.qL){padding-left:14px;padding-right:24px}
+/* عرض الصفحتين */
+body.zen.spread .orn.page.qcfp,body.zen.spread .orn.page.qcfp.blue,body.zen.spread .orn.page.qcfp:has(.qp.qL){padding:max(6px,env(safe-area-inset-top)) 14px max(4px,env(safe-area-inset-bottom))}
+body.zen.spread .orn.page.qcfp::before{display:none}
+body.zen.spread #v-read{max-width:none}
+body.zen.spread .orn.page.qcfp:not(.blue) .spr{gap:36px}
+.spr{display:flex;direction:rtl;justify-content:center;width:100%;height:100%;position:relative}
+.spr>.qp{flex:0 1 50%;margin:0;min-width:0}
+.spr::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:46px;transform:translateX(-50%);pointer-events:none;background:linear-gradient(to right,transparent,rgba(0,0,0,.07) 40%,rgba(0,0,0,.2) 50%,rgba(0,0,0,.07) 60%,transparent)}
+.spst{overflow:hidden}.spst .sph,.spst .spsheet,.spst .spf{position:absolute;top:0;height:100%}
+.spst .sph,.spst .spf{overflow:hidden}.spst .spf{left:0;width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.spst .spsheet{transform-style:preserve-3d;will-change:transform}.spst .spb{transform:rotateY(180deg)}
+.spst .spg{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(to right,rgba(0,0,0,.18),rgba(255,255,255,.12) 50%,rgba(0,0,0,.1))}
+.spst .spdk{position:absolute;top:0;height:100%;width:50%;pointer-events:none;opacity:0;background:rgba(0,0,0,.35)}
 body.zen .qft{display:flex;justify-content:center;align-items:center;gap:12px}body.zen .qft .qsd{position:static}
 .orn.page.qcfp:has(.qp.qL)::before{inset:0 0 0 auto;transform:scaleX(-1);border-radius:0 3px 3px 0}
 :root{--qpat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M20 3l5 12 12 5-12 5-5 12-5-12-12-5 12-5z'/%3E%3Ccircle cx='20' cy='20' r='4.5'/%3E%3Cpath d='M0 0l8 8M40 0l-8 8M0 40l8-8M40 40l-8-8'/%3E%3C/g%3E%3C/svg%3E")}
@@ -1018,6 +1031,7 @@ function setZen(on,fromPop){
   if(APP){try{WasilaAndroid.immersive&&WasilaAndroid.immersive(on)}catch(e){}}
   else{try{if(on&&document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{});
     else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
+  if(typeof sprSync==='function'&&sprSync()&&curPage)openPage(curPage);
   if(window.WBlue)requestAnimationFrame(()=>WBlue.zfit());
   if(on){history.pushState({zen:1},'');toast('للخروج: زر الركن أو زر الرجوع')}
   else if(!fromPop&&history.state&&history.state.zen)history.back();
@@ -1088,7 +1102,8 @@ function pageInner(p){if(qOn()&&qReady(p))return qInner(p);const P=PAGES;
 async function openPage(p,hl){
   let P;try{P=await loadPages()}catch(e){toast('تقسيم الصفحات يحتاج اتصالًا بالإنترنت أول مرة');curPage=0;openSura(cur,0);return}
   p=Math.min(604,Math.max(1,p|0||1));curPage=p;
-  if(qOn()){try{await loadQD();if(!qReady(p)){if(!flipBusy)toast('جارٍ تحميل خط صفحات المصحف…');await within(qLoad(p),15000)}}
+  sprSync();
+  if(qOn()){try{await loadQD();if(!pReady(SPR()?sBase(p):p)){if(!flipBusy)toast('جارٍ تحميل خط صفحات المصحف…');await within(pLoad(SPR()?sBase(p):p),15000)}}
     catch(e){if(!qWarned){qWarned=1;toast('تعذّر تحميل خط المصحف — الصفحة معروضة بالخط العادي')}}
     if(curPage!==p)return}
   const qp=qOn()&&qReady(p);PF().classList.toggle('qcfp',qp);PF().classList.toggle('blue',qp&&qBlue());
@@ -1101,13 +1116,13 @@ async function openPage(p,hl){
   $('#basm').hidden=true;$('#basm').textContent='';$('#infoBtn').hidden=false;
   applyFs();
   const box=$('#verses');box.className='qt pg'+(S.hide?' hide':'');
-  box.innerHTML=pageInner(p);if(qp&&window.WBlue){WBlue.fit(box);WBlue.zfit()}
+  box.innerHTML=pageView(p);if(qp&&window.WBlue){WBlue.fit(box);WBlue.zfit()}
   $('#pgFoot').hidden=qp;$('#pgNo').textContent=ar(p);
-  if(qp)for(const n of[p+1,p-1,p+2,p-2])qLoad(n).catch(()=>{});
+  if(qp)for(const n of[p+1,p-1,p+2,p-2,p+3,p-3])qLoad(n).catch(()=>{});
   delete box.dataset.tj;applyTj();
   $('#hideBtn').setAttribute('aria-pressed',S.hide);$('#hideBtn').classList.toggle('on',!!S.hide);$('#hideHint').hidden=!S.hide;
   $('#prevS').disabled=p===1;$('#nextS').disabled=$('#nextS2').disabled=p===604;
-  $('#nextRow').hidden=true;$('#pgNav').hidden=false;$('#pgNextB').disabled=p===604;$('#pgPrevB').disabled=p===1;
+  $('#nextRow').hidden=true;$('#pgNav').hidden=false;$('#pgNextB').disabled=SPR()?sBase(p)>=603:p===604;$('#pgPrevB').disabled=SPR()?p<=2:p===1;
   $('#pgBtn').title='عرض السور';$('#pgBtn').classList.add('on');
   S.last={s:first.s,a:first.a};save();
   if(pfAfter){const f=pfAfter;pfAfter=null;requestAnimationFrame(()=>requestAnimationFrame(f))}else if(flipIn)flipInAnim();else if(!flipBusy)oReset(PF());
@@ -1133,6 +1148,14 @@ function flipInAnim(){const dir=flipIn;flipIn=0;const el=PF();if(!dir||RM.matche
   el.classList.add('flipping');oSet(el,92,-dir,.45);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{oSet(el,0,-dir,0,'transform .42s cubic-bezier(.2,.75,.3,1),--shade .42s');setTimeout(()=>{oReset(el);flipBusy=false},450)}))}
 const PF=()=>$('#verses').closest('.orn')||$('#verses');
+/* عرض صفحتين متقابلتين (كمبيوتر/تابلت بالعرض في ملء الشاشة): الفردية يمين والزوجية شمال، والتقليب صفحتين صفحتين */
+const SPR=()=>document.body.classList.contains('zen')&&qOn()&&innerWidth>innerHeight&&innerWidth>=900&&innerHeight>=560;
+const sBase=p=>p%2?p:p-1,pTo=dir=>SPR()?sBase(curPage)+2*dir:curPage+dir;
+const pReady=np=>qReady(np)&&(!SPR()||np>=604||qReady(np+1)),pLoad=np=>Promise.all([qLoad(np),SPR()&&np<604?qLoad(np+1):0]);
+function pageView(p){if(!SPR())return pageInner(p);const b=sBase(p);return `<div class="spr">${pageInner(b)}${b<604?pageInner(b+1):''}</div>`}
+let sprOn=false;
+function sprSync(){const s=SPR();document.body.classList.toggle('spread',s);if(s===sprOn)return false;sprOn=s;return true}
+addEventListener('resize',()=>{clearTimeout(sprSync.t);sprSync.t=setTimeout(()=>{if(sprSync()&&curPage&&!flipBusy)openPage(curPage)},200)});
 const pfE=(c,css)=>{const e=document.createElement('div');e.className=c;if(css)e.style.cssText=css;return e};
 function tjFill(box){ // ألوان التجويد للصفحة المؤقتة من الذاكرة إن كانت محمّلة
   const m=tjMode();box.classList.remove('tjon','tjhov');if(m==='off'||S.hide||box.querySelector('.qp'))return;let ok=true;
@@ -1147,7 +1170,7 @@ function clipHP(P,f,sg){const o=[];for(let i=0;i<P.length;i++){const a=P[i],b=P[
   if(fa>=0)o.push(a);if((fa>=0)!==(fb>=0)){const k=fa/(fa-fb);o.push([a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k])}}return o}
 const pfPoly=P=>P.length<3?'polygon(0 0,0 0,0 0)':'polygon('+P.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join(',')+')';
 // dir 1 = التالية (الورقة الحالية تنطوي)، -1 = السابقة (الورقة السابقة تعود فوق الحالية)
-function pfOpen(dir,th0){
+function pfOpen(dir,th0){if(SPR())return spOpen(dir);
   const np=curPage+dir,real=PF(),r=real.getBoundingClientRect(),vh=innerHeight,W=r.width;
   const top0=Math.max(0,r.top); // مكان الصفحة الجديدة على الشاشة بعد التقليب (نفس موضع القراءة)
   const cur=pfClone(real),nw=pfClone(real,pageInner(np));
@@ -1165,7 +1188,24 @@ function pfOpen(dir,th0){
   bsh.style.width='56px';bsh.style.background='linear-gradient(to right,rgba(0,0,0,0),rgba(0,0,0,.34))';
   fsh.style.background='linear-gradient(to right,rgba(0,0,0,.24),rgba(0,0,0,.06) 7%,rgba(255,255,255,.38) 20%,rgba(255,255,255,.1) 55%,rgba(0,0,0,.12))';
   return PFS={st,lf,fb,bsh,fsh,W,H,th0,dir,np,t:dir>0?0:1}}
-function pfDraw(t){const z=PFS;if(!z)return;z.t=t;const{W,H}=z;
+// تقليب ورقة في عرض الصفحتين: الورقة تلف حوالين كعب المصحف في النص (المصحف العربي: التالية = الورقة الشمال تروح يمين)
+function spOpen(dir){const np=pTo(dir),real=PF(),r=real.getBoundingClientRect(),W=r.width,H=Math.min(innerHeight,r.height),hw=W/2;
+  const st=pfE('pfst spst'+(real.classList.contains('qcfp')?' qcfp':'')+(real.classList.contains('blue')?' blue':''));
+  st.style.cssText=`left:${r.left}px;top:${Math.max(0,r.top)}px;width:${W}px;height:${H}px;perspective:${Math.round(W*2.2)}px`;
+  const mk=(inner,x,cls,css)=>{const f=pfE(cls,css),c=pfClone(real,inner);c.style.cssText=`position:absolute;top:0;left:${x}px;width:${W}px;height:${H}px;margin:0`;f.appendChild(c);return f};
+  const oldIn=$('#verses').innerHTML,newIn=pageView(np),fwd=dir>0;
+  // تحت: الصفحتين الجداد، وفوقهم نص الصفحة القديمة اللي لسه ما اتغطاش
+  const base=mk(newIn,0,'sph',`left:0;width:${W}px`),keep=mk(oldIn,fwd?-hw:0,'sph',`left:${fwd?hw:0}px;width:${hw}px`);
+  const sh=pfE('spsheet',`left:${fwd?0:hw}px;width:${hw}px;transform-origin:${fwd?'100%':'0'} 50%`);
+  const front=mk(oldIn,fwd?0:-hw,'spf',''),back=mk(newIn,fwd?-hw:0,'spf spb','');
+  const g1=pfE('spg'),g2=pfE('spg');front.appendChild(g1);back.appendChild(g2);sh.append(front,back);
+  const dk=pfE('spdk');st.append(base,dk,keep,sh);document.body.appendChild(st);
+  return PFS={sp:1,st,sh,g1,g2,dk,fwd,W:hw,H,dir,np,t:dir>0?0:1}}
+function spDraw(t){const z=PFS,p=Math.max(0,Math.min(1,z.dir>0?t:1-t)),a=p*180,k=Math.sin(p*Math.PI);
+  z.sh.style.transform=`rotateY(${z.fwd?a:-a}deg)`;
+  z.g1.style.opacity=(p*1.6).toFixed(2);z.g2.style.opacity=((1-p)*1.6).toFixed(2);
+  z.dk.style.opacity=(.5*k).toFixed(2);z.dk.style.left=z.fwd?(p<.5?'0':'50%'):(p<.5?'50%':'0')}
+function pfDraw(t){const z=PFS;if(!z)return;z.t=t;if(z.sp)return spDraw(t);const{W,H}=z;
   const th=z.th0*(1-.6*t),c=Math.cos(th),s=Math.sin(th),m=Math.abs(Math.tan(th))*H/2;
   const fx=-m-3+t*(W+2*m+6),fy=H/2,side=p=>(p[0]-fx)*c+(p[1]-fy)*s;
   const R=[[0,0],[W,0],[W,H],[0,H]],front=clipHP(R,side,1),lift=clipHP(R,side,-1);
@@ -1186,21 +1226,21 @@ function pfRun(to,commit,io){const z=PFS,t0=z.t,d=Math.abs(to-t0),dur=io?620:150
     pfAfter=pfClose;setTimeout(()=>{if(PFS===z)pfClose()},1500);pgGo(z.np)};
   requestAnimationFrame(step)}
 function flip(dir){
-  const np=curPage+dir;if(!curPage||np<1||np>604||flipBusy)return;
+  const np=pTo(dir),c0=curPage;if(!curPage||np<1||np>604||flipBusy)return;
   if(RM.matches){pgGo(np);return}
-  if(qOn()&&QD&&PF().classList.contains('qcfp')&&!qReady(np)){toast('لحظة… جارٍ تحميل الصفحة');qLoad(np).then(()=>{if(!flipBusy&&curPage===np-dir)flip(dir)},()=>pgGo(np));return}
-  if(!pfCurl()){oFlip(dir,np);return}
+  if(qOn()&&QD&&PF().classList.contains('qcfp')&&!pReady(np)){toast('لحظة… جارٍ تحميل الصفحة');pLoad(np).then(()=>{if(!flipBusy&&curPage===c0)flip(dir)},()=>pgGo(np));return}
+  if(!pfCurl()&&!SPR()){oFlip(dir,np);return}
   flipBusy=true;try{pfOpen(dir,-.13);pfDraw(PFS.t);pfRun(dir>0?1:0,true,true)}catch(e){pfClose();pgGo(np)}
 }
 (()=>{let x0=null,y0=0,drag=false,dir=0,lx=0,lt=0,v=0,simple=false,w=1;const box=$('#v-read');
-  box.addEventListener('touchstart',e=>{if(!curPage||flipBusy||e.touches.length>1||!e.target.closest('.orn')){x0=null;return}
+  box.addEventListener('touchstart',e=>{if(!curPage||flipBusy||e.touches.length>1||!(e.target.closest('.orn')||(document.body.classList.contains('zen')&&!e.target.closest('button')))){x0=null;return}
     x0=lx=e.touches[0].clientX;y0=e.touches[0].clientY;lt=performance.now();v=0;drag=false},{passive:true});
   box.addEventListener('touchmove',e=>{if(x0==null)return;const t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;
-    if(!drag){if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.2){dir=dx>0?1:-1;if((dir>0&&curPage>=604)||(dir<0&&curPage<=1)||RM.matches){x0=null;return}
+    if(!drag){if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.2){dir=dx>0?1:-1;if(pTo(dir)>604||pTo(dir)<1||RM.matches){x0=null;return}
         const r=PF().getBoundingClientRect(),vis=Math.min(innerHeight,r.bottom)-Math.max(0,r.top),cy=Math.max(0,r.top)+vis/2;
         const yr=Math.max(-1,Math.min(1,(y0-cy)/(vis/2||1)));
-        if(qOn()&&QD&&PF().classList.contains('qcfp')&&!qReady(curPage+dir)){qLoad(curPage+dir).catch(()=>{});toast('لحظة… جارٍ تحميل الصفحة');x0=null;return}
-        simple=!pfCurl();if(simple){PF().classList.add('flipping');w=PF().offsetWidth||360;drag=true;x0=t.clientX}
+        if(qOn()&&QD&&PF().classList.contains('qcfp')&&!pReady(pTo(dir))){pLoad(pTo(dir)).catch(()=>{});toast('لحظة… جارٍ تحميل الصفحة');x0=null;return}
+        simple=!pfCurl()&&!SPR();if(simple){PF().classList.add('flipping');w=PF().offsetWidth||360;drag=true;x0=t.clientX}
         else{try{flipBusy=true;pfOpen(dir,-.2*yr)}catch(err){pfClose();x0=null;return}drag=true;x0=t.clientX}}
       else{if(Math.abs(dy)>14)x0=null;return}}
     if(e.cancelable)e.preventDefault();flipGestT=performance.now();
@@ -1209,7 +1249,7 @@ function flip(dir){
     const q=Math.max(0,Math.min(1,(t.clientX-x0)*dir/(PFS.W*.85)));pfDraw(dir>0?q:1-q)},{passive:false});
   const end=e=>{if(x0==null)return;if(drag)flipGestT=performance.now();const ct=e&&e.changedTouches&&e.changedTouches[0],dx=ct?ct.clientX-x0:0;x0=null;if(!drag)return;drag=false;
     if(simple){const el=PF(),p=dx*dir/w;
-      if(p>.22||v*dir>.45){flipBusy=true;oSet(el,92,dir,.55,'transform .2s ease-in,--shade .2s');setTimeout(()=>{flipIn=dir;pgGo(curPage+dir)},190)}
+      if(p>.22||v*dir>.45){flipBusy=true;oSet(el,92,dir,.55,'transform .2s ease-in,--shade .2s');setTimeout(()=>{flipIn=dir;pgGo(pTo(dir))},190)}
       else{oSet(el,0,dir,0,'transform .3s cubic-bezier(.2,.8,.3,1)');setTimeout(()=>oReset(el),320)}return}
     if(!PFS){flipBusy=false;return}
     const q=dir>0?PFS.t:1-PFS.t,ok=q>.28||v*dir>.45||(q>.08&&v*dir>.25);
