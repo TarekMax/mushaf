@@ -46,7 +46,7 @@ function tiles(C,K,rich){
   K.vine([K.curl(26,18.5,5,200,-1,1),K.curl(18.5,26,5,-110,1,1)],1.8)+at(22,22,-45,.62,K.palm(b,a,C.vine,1.6));
  return[tile,corner]}
 
-function frame(C){const K=kit(C),W=756,H=1116,T=32,[t,c]=tiles(C,K,false),B=border(W,H,T,10,15,t,c);
+function frame(C,H=1116){const K=kit(C),W=756,T=32,[t,c]=tiles(C,K,false),B=border(W,H,T,10,Math.max(8,Math.round((H-2*T)/70.13)),t,c);
  return svg(W,H,K.lg('gb',C.g3,C.g1)+B.defs,`<rect x="16" y="16" width="${W-32}" height="${H-32}" fill="${C.page}"/>`+B.s+
   `<rect x="32" y="32" width="${W-64}" height="${H-64}" fill="${C.page}" stroke="${C.ink}" stroke-width="1.4"/><rect x="35.5" y="35.5" width="${W-71}" height="${H-71}" fill="none" stroke="${C.g1}" stroke-width="1.6"/>`)}
 
@@ -127,8 +127,8 @@ const RUB='1:1 2:26 2:44 2:60 2:75 2:92 2:106 2:124 2:142 2:158 2:177 2:189 2:20
 const QN=['','رُبع','نصف','ثلاثة أرباع'],url=s=>`url("data:image/svg+xml,${encodeURIComponent(s).replace(/'/g,'%27')}")`;
 const made={};
 // يولّد رسوم الوضع المطلوب مرة واحدة ويضعها كمتغيرات CSS
-function art(night){const n=night?'night':'day';if(made[n])return;made[n]=1;const C=PAL[n],st=document.createElement('style');
- st.textContent=`${night?':root[data-read=night]':':root'} .blue{--bf:${url(frame(C))};--bo:${url(opening(C))};--bh:${url(head(C))};--bc:${url(cover(C))}}`;document.head.appendChild(st)}
+function art(night){const n=night?'night':'day';if(made[n]){zfit();return}made[n]=1;const C=PAL[n],st=document.createElement('style');
+ st.textContent=`${night?':root[data-read=night]':':root'} .blue{--bf:${url(frame(C))};--bo:${url(opening(C))};--bh:${url(head(C))};--bc:${url(cover(C))}}`;document.head.appendChild(st);zk='';setTimeout(zfit,0)}
 // علامة الحزب: أول ربع يبدأ داخل الصفحة (الآيات من s:a حتى ما قبل الصفحة التالية)
 function rub(a,b){const lt=(x,y)=>x[0]<y[0]||(x[0]===y[0]&&x[1]<y[1]);
  for(let i=0;i<240;i++){const r=RUB[i].split(':').map(Number);if(!lt(r,a)&&(!b||lt(r,b)))return{q:i%4,h:(i>>2)+1,s:r[0],a:r[1],j:i%8===0?i/8+1:0}}return null}
@@ -140,9 +140,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root .orn.page.qcfp.blue{--page:#fff;--ink:#15242d;--mute:#2b4a5a;--qg:#0a6a9c;--qs2:#a9def5;padding:10px 8px 8px 17px;background:var(--page)}
 :root[data-read=night] .orn.page.qcfp.blue{--page:#0b1b25;--ink:#dbe9ef;--mute:#a4c4d1;--qg:#8fd0ea;--qs2:#1b5570}
 :root .pfst.qcfp.blue{--page:#fff;--soft:#cfe6f1}:root[data-read=night] .pfst.qcfp.blue{--page:#0b1b25;--soft:#1b4256}
-body.zen .orn.page.qcfp.blue{padding:max(10px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) 10px max(15px,env(safe-area-inset-left))}
+:root .orn.page.qcfp.blue:has(.qp.qL){padding-left:8px;padding-right:17px}
+body.zen .orn.page.qcfp.blue{padding:max(6px,env(safe-area-inset-top)) max(3px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(13px,env(safe-area-inset-left))}
+body.zen .orn.page.qcfp.blue:has(.qp.qL){padding-left:max(3px,env(safe-area-inset-left));padding-right:max(13px,env(safe-area-inset-right))}
 .blue .qp{max-width:min(100%,680px,calc((100dvh - 150px)*.677))}
-body.zen .blue .qp{max-width:min(100%,calc((100dvh - 84px)*.677))}
+body.zen .blue .qp{max-width:min(100%,calc((100dvh - 64px)*.677))}
+/* ملء الشاشة: الإطار يتمد بطول الشاشة ويترسم من جديد على مقاسها (--bfz) فالزخارف ما تتمطّش */
+body.zen .blue .qbf:not(.op){flex:1 1 auto;height:auto;min-height:calc(1116*var(--u));max-height:calc(1116*1.45*var(--u));display:flex;flex-direction:column;background-image:var(--bfz,var(--bf))}
+body.zen .blue .qbf:not(.op) .qln{max-height:none}
+body.zen .blue .qbf.op{flex:none}
 .blue .qbf{--u:calc(100cqw/756);position:relative;box-sizing:border-box;height:calc(1116*var(--u));padding:calc(42*var(--u));background:var(--bf) 0 0/100% 100% no-repeat}
 .blue .qp .qbf .qln{--qs:calc(40*var(--u))}
 .blue .qbf.op{background-image:var(--bo);padding:0}
@@ -172,6 +178,14 @@ function scale(){const t='nnnnnnnnnnnnnnnnnnnn',e=document.createElement('span')
  e.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;left:0;top:0;font:400 100px/1 sans-serif;letter-spacing:0';document.body.appendChild(e);
  const w=e.getBoundingClientRect().width;e.remove();const c=document.createElement('canvas').getContext('2d');c.font='400 100px sans-serif';
  const z=w/c.measureText(t).width;document.documentElement.style.setProperty('--tz',z>.4&&z<4&&Math.abs(z-1)>.004?z.toFixed(4):'1');return z}
+// ملء الشاشة: يرسم إطارًا بنفس نسبة مساحة الصفحة على الشاشة
+let zk='';
+function zfit(){const R=document.documentElement;if(!document.body.classList.contains('zen')){return}
+ const q=document.querySelector('#verses .qbf:not(.op)');if(!q)return;const r=q.getBoundingClientRect();if(!r.width||!r.height)return;
+ const H=Math.round(756*r.height/r.width/4)*4,n=R.dataset.read==='night'?'night':'day',k=n+H;if(k===zk)return;zk=k;
+ if(Math.abs(H-1116)<10){R.style.removeProperty('--bfz');return}
+ R.style.setProperty('--bfz',url(frame(PAL[n],H)))}
+addEventListener('resize',()=>{clearTimeout(zfit.t);zfit.t=setTimeout(zfit,150)});
 // ضمان أخير: لو بقي أي سطر أعرض من مساحته يصغر خط الصفحة كلها بالقدر اللازم
 function fit(root){scale();const q=root.querySelector('.qln');if(!q)return 1;q.style.removeProperty('--fit');let m=1;const r=document.createRange();
  q.querySelectorAll('.ql:not(.qsh)').forEach(l=>{r.selectNodeContents(l);const b=l.clientWidth;if(b)m=Math.max(m,r.getBoundingClientRect().width/b)});
@@ -180,11 +194,11 @@ const ORD='الأول الثاني الثالث الرابع الخامس الس
 const juzName=n=>n<=10?ORD[n-1]:n<20?(n===11?'الحادي':n===12?'الثاني':ORD[n-11])+' عشر':n%10?(n%10===1?'الحادي':ORD[n%10-1])+' و'+TEN[n/10|0]:TEN[n/10];
 // يغلّف سطور الصفحة بالإطار والرأس وعلامة الحزب. next = بداية الصفحة التالية [سورة، آية]
 function wrap(p,P,next,lines,o){const r=rub(P.a,next);
- return`<div class="qp"><div class="qhd"><span>الجزء ${juzName(P.j)}</span>${r&&p>1?`<span class="qhz">${(QN[r.q]?QN[r.q]+' ':'')+'الحزب '+o.ar(r.h)}</span>`:''}<span>${o.name}</span></div><div class="qbf${p<3?' op':''}">${lines}</div><div class="qft">${o.ar(p)}</div></div>`}
+ return`<div class="qp ${o.side||''}"><div class="qhd"><span>الجزء ${juzName(P.j)}</span>${r&&p>1?`<span class="qhz">${(QN[r.q]?QN[r.q]+' ':'')+'الحزب '+o.ar(r.h)}</span>`:''}<span>${o.name}</span></div><div class="qbf${p<3?' op':''}">${lines}</div><div class="qft"><span>${o.ar(p)}</span>${o.sideL||''}</div></div>`}
 // غلاف المصحف: يفتح باللمس أو السحب من اليمين (كعب المصحف العربي على اليمين)
 function openCover(night,done){art(night);const e=document.createElement('button');e.className='qcv blue';e.setAttribute('aria-label','افتح المصحف');
  e.innerHTML='<i><b>القرآن<br>الكريم</b><small>المس الغلاف لفتح المصحف</small></i>';document.body.appendChild(e);
  let gone=0;const go=()=>{if(gone)return;gone=1;e.classList.add('go');setTimeout(()=>{e.remove();done&&done()},1100)};
  e.onclick=go;let x=null;e.addEventListener('touchstart',v=>x=v.touches[0].clientX,{passive:true});e.addEventListener('touchmove',v=>{if(x!=null&&Math.abs(v.touches[0].clientX-x)>30)go()},{passive:true});return e}
-window.WBlue={fit,scale,art,rub,wrap,cover:openCover,juzName,PAL,_:{frame,opening,head,cover}};
+window.WBlue={fit,zfit,scale,art,rub,wrap,cover:openCover,juzName,PAL,_:{frame,opening,head,cover}};
 })();
