@@ -332,12 +332,14 @@ body.zen .qp .qln.q12{flex:1 1 auto;max-height:calc(var(--qh) * 15 * 1.45)}
 .qp{container-type:inline-size;width:100%;max-width:min(100%,640px,calc((100dvh - 110px)*.66));margin:0 auto;direction:rtl;color:var(--ink);line-height:normal}
 .qp .qln{--qs:calc(100cqw / 16.8);--qh:calc(var(--qs) * 1.72);font-size:var(--qs);font-feature-settings:normal;min-height:calc(var(--qh) * 15)}
 @supports not (width:1cqw){.qp .qln{--qs:calc((min(100vw,640px) - 76px) / 16.8)}}
-.qp .ql{direction:rtl;unicode-bidi:bidi-override;white-space:nowrap;text-align:justify;text-align-last:justify;height:var(--qh);line-height:var(--qh);overflow:visible}
+.qp .ql{direction:rtl;unicode-bidi:bidi-override;white-space:nowrap;text-align:justify;text-align-last:justify;text-justify:inter-word;height:var(--qh);line-height:var(--qh);overflow:visible}
 .qp .ql.qc,.qp .q12 .ql{text-align:center;text-align-last:center}
 .qp .q12{display:flex;flex-direction:column;justify-content:center}
 .qp .ql .ay{border-radius:4px}
 .qp .ql .e{color:color-mix(in srgb,var(--ink) 78%,var(--gold))}
 .qp .qbs{font-family:"QCF4_Hafs_01";text-align:center;text-align-last:center}
+/* البسملة ما تتمطّش: كروم/إيدج على ويندوز بيمدّ السطر المضبوط بالتطويل */
+.qp .ql.qbs{text-align:center;text-align-last:center;text-justify:none}
 .qp .qsh{display:flex;align-items:center}
 .qsf{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;width:100%;height:calc(var(--qh) * .96);box-sizing:border-box;border:2px solid var(--bandInk);outline:1px solid color-mix(in srgb,var(--bandInk) 70%,transparent);outline-offset:2px;background:var(--band);overflow:hidden}
 .qsf::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bandInk);opacity:.32;-webkit-mask:var(--qpat) center/auto 100% repeat-x;mask:var(--qpat) center/auto 100% repeat-x}
