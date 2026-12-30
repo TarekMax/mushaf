@@ -343,6 +343,13 @@ body.zen .qp .qln.q12{flex:1 1 auto;max-height:calc(var(--qh) * 15 * 1.45)}
 .qsf::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bandInk);opacity:.32;-webkit-mask:var(--qpat) center/auto 100% repeat-x;mask:var(--qpat) center/auto 100% repeat-x}
 .qsn{font-family:"QCF4_QBSML";font-size:1.05em;line-height:1;height:84%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 1.1em;background:var(--page);border:1.5px solid var(--bandInk);border-radius:999px;color:var(--ink);text-align-last:auto}
 .qhd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:400 15px/1.5 "Amiri",serif;color:var(--mute);padding:0 2px 8px}
+#adChk{margin:12px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+#adChk .ackh{font-weight:700;margin-bottom:6px}
+#adChk .ack{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+#adChk .ack:last-of-type{border-bottom:0}#adChk .ack b{flex:1;font-weight:500}
+#adChk .ack span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff;flex:none}
+#adChk .ack.ok span{background:#2e9e6a}#adChk .ack.no span{background:#d0453b}#adChk .ack .btn{padding:5px 12px;font-size:13px}
+#adChk .ackn{margin:8px 0 0;font-size:13px}
 .qft{text-align:center;font:400 15px/1.4 "Amiri",serif;color:var(--mute);margin-top:6px;position:relative}
 /* الصفحة اليمنى (الفردية) والصفحة اليسرى (الزوجية) كما في مصحف المدينة: الكعب في الناحية الداخلية + علامة صغيرة */
 .qft .qsd{position:absolute;bottom:1px;display:inline-flex;align-items:center;gap:5px;font:400 11px/1.4 "Noto Kufi Arabic",sans-serif;color:var(--mute);opacity:.8;white-space:nowrap}
@@ -725,6 +732,7 @@ input[type=checkbox].chk:checked::after{inset-inline-start:21px}
     <div class="row eq" style="margin-top:10px"><span>صوت الأذان</span><select id="adV" aria-label="صوت الأذان" style="flex:1;min-width:160px"></select><button class="btn" id="adTest">تجربة</button></div>
     <label class="sw" style="margin-top:10px"><input type="checkbox" class="chk" id="preOn"> تنبيه قبل كل أذان بـ ١٠ دقائق (صوت بيب متكرر)</label>
     <div class="row eq" style="margin-top:6px"><button class="btn" id="fajrTest">تجربة أذان الفجر</button><button class="btn" id="preTest">تجربة صوت التنبيه</button><button class="btn" id="sndStop">إيقاف الصوت</button><span class="muted" id="adName"></span></div>
+    <div id="adChk" hidden></div>
     <p class="muted" style="margin-bottom:0">أذان الفجر يُرفع كاملًا بصوت الشيخ مشاري العفاسي، وباقي الصلوات تنبيه قصير (أول الأذان) بالصوت الذي تختاره. <span id="adNote"></span></p>
   </div>
 
@@ -800,6 +808,7 @@ input[type=checkbox].chk:checked::after{inset-inline-start:21px}
     <div class="sw2"><span>شكل صفحات المصحف</span><div class="seg" id="psSeg"><button data-k="qcf">مصحف المدينة</button><button data-k="blue">الأزرق</button><button data-k="text">خط عادي</button></div></div>
     <div class="sw2"><span>المصحف بدون إنترنت</span><div style="display:grid;gap:6px;justify-items:start"><button class="btn" id="qDl">تحميل خطوط المصحف كاملة (حوالي ٣٧ ميجا)</button><progress id="qDlBar" max="48" value="0" hidden style="width:100%"></progress></div></div>
     <div class="sw2"><span>تقليب صفحات المصحف</span><div class="seg" id="flSeg"><button data-k="curl">ورق حقيقي</button><button data-k="simple">بسيط</button></div></div>
+    <div class="sw2" id="wlRow" hidden><span>تصميم الويدجت</span><div class="seg" id="wlSeg"><button data-k="blue">المصحف الأزرق</button><button data-k="sky">السماء الحية</button></div></div>
     <div class="sw2" id="wRow" hidden><span>شكل الويدجت</span><div class="seg" id="wSeg"><button data-k="solid">معتم</button><button data-k="glass">نصف شفاف</button><button data-k="clear">شفاف</button></div></div>
     <div class="sw2"><span>التفسير بدون إنترنت</span><button class="btn" id="tafDl">تنزيل التفسير الميسّر كاملًا</button></div>
   </div>
@@ -853,7 +862,7 @@ if(!S.pgDef2){S.pgDef2=1;S.pgStyle='qcf';if(!S.lang)S.pg=true;if(!S.flip)S.flip=
 // مع كل فتح جديد للبرنامج: المصحف يرجع للشكل الأزرق وحجم الخط ولون الصفحة الافتراضيين
 S.pgStyle='blue';S.fs=def.fs;S.read='auto';try{localStorage.setItem('mushaf1',JSON.stringify(S))}catch(e){}
 const APP=typeof window.WasilaAndroid!=='undefined';
-const syncApp=()=>{if(APP)try{WasilaAndroid.sync(JSON.stringify({city:S.city,custom:S.custom,method:S.method,asr:S.asr,adOn:S.adOn,adP:S.adP,adV:S.adV||'refaat',pre:!!S.pre,wStyle:S.wStyle||'solid',th:S.th||''}))}catch(e){}};
+const syncApp=()=>{if(APP)try{WasilaAndroid.sync(JSON.stringify({city:S.city,custom:S.custom,method:S.method,asr:S.asr,adOn:S.adOn,adP:S.adP,adV:S.adV||'refaat',pre:!!S.pre,wStyle:S.wStyle||'solid',wLook:S.wLook||'blue',th:S.th||''}))}catch(e){}};
 const save=()=>{try{localStorage.setItem('mushaf1',JSON.stringify(S))}catch(e){}syncApp()};
 const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1800)};
 const juzOf=(s,a)=>{let j=1;JUZ.forEach((p,i)=>{if(s>p[0]||(s===p[0]&&a>=p[1]))j=i+1});return j};
@@ -1446,7 +1455,26 @@ function fire(k,L){$('#alName').textContent='أذان '+PN[k];$('#alCity').textC
   try{if('Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification('حان الآن موعد أذان '+PN[k],{body:L.name+' — '+fmtT(PT[k]),icon:'icon-192.png',badge:'icon-192.png',tag:'adhan-'+k,renotify:true,vibrate:[300,150,300]}))}catch(e){}}
 function firePre(k,L){$('#alName').textContent='باقي ١٠ دقائق على أذان '+PN[k];$('#alCity').textContent='استعد للصلاة — '+L.name;$('#alert').classList.add('on');playFile('pre_beep').then(ok=>{if(!ok)play()});
   try{if('Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification('باقي ١٠ دقائق على أذان '+PN[k],{body:L.name+' — الأذان '+fmtT(PT[k]),icon:'icon-192.png',badge:'icon-192.png',tag:'pre-'+k,renotify:true}))}catch(e){}}
-function adUI(){$('#adSt').textContent=S.adOn?(APP?'الأذان مفعّل ويعمل والهاتف مقفول ✓':'التنبيه مفعّل ✓'):'التنبيه متوقف';$('#adOn').textContent=S.adOn?'إيقاف الأذان':'تفعيل الأذان';$('#adOn').className='btn'+(S.adOn?'':' pri');$('#adV').innerHTML=VOICES.map(v=>`<option value="${v[0]}">${v[1]}</option>`).join('');$('#adV').value=S.adV||'refaat';$('#preOn').checked=!!S.pre;$('#adName').textContent='';$('#adNote').textContent=APP?'':'في المتصفح يعمل الأذان والتطبيق مفتوح أو في الخلفية؛ وللأذان والهاتف مقفول استخدم نسخة أندرويد.'}
+/* فحص الأذان على الموبايل: يبيّن اللي ناقص ويفتح الإعداد بضغطة، ومعاه تجربة حقيقية */
+function adChk(){const box=$('#adChk');if(!box)return;if(!APP||!S.adOn||!WasilaAndroid.adhanStatus){box.hidden=true;return}
+  let st={};try{st=JSON.parse(WasilaAndroid.adhanStatus())}catch(e){}
+  const oem=/oppo|realme|oneplus|vivo|xiaomi|redmi|poco|huawei|honor|infinix|tecno/.test(st.brand||'');
+  const it=(ok,t,fix,btn)=>`<div class="ack ${ok?'ok':'no'}"><span>${ok?'✓':'✗'}</span><b>${t}</b>${ok||!fix?'':`<button class="btn" data-fix="${fix}">${btn||'إصلاح'}</button>`}</div>`;
+  box.innerHTML=`<div class="ackh">فحص الأذان على موبايلك</div>`+
+   it(st.notif!==false,'الإشعارات مسموحة','notif','السماح')+
+   it(st.exact!==false,'الأذان في وقته بالظبط (المنبّه الدقيق)','exact','السماح')+
+   it(!!st.battery,'البرنامج مستثنى من توفير البطارية','battery','استثناء')+
+   it(st.alarmVol!==0,st.alarmVol===0?'صوت المنبّه مقفول — علّيه من زرار الصوت':'صوت المنبّه مفتوح')+
+   (oem?`<p class="muted ackn">في موبايلات أوبو وريلمي وشاومي: افتح إعدادات البرنامج ← «استخدام البطارية» وفعّل <b>السماح بالنشاط في الخلفية</b> و<b>التشغيل التلقائي</b>. <button class="btn" data-fix="app">إعدادات البرنامج</button></p>`:'')+
+   `<div class="row eq" style="margin-top:8px"><button class="btn pri" id="adNow">جرّب الأذان دلوقتي</button><button class="btn" id="adLater">جرّب بعد دقيقة</button><button class="btn" id="adStopN">إيقاف</button></div>`;
+  box.hidden=false;
+  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.fix){WasilaAndroid.openFix(b.dataset.fix);return}
+    if(b.id==='adNow')WasilaAndroid.testAdhan(true);
+    else if(b.id==='adLater'){WasilaAndroid.testAdhan(false);toast("اقفل شاشة الموبايل دلوقتي… الأذان هيشتغل لوحده بعد دقيقة")}
+    else if(b.id==='adStopN')WasilaAndroid.stopAdhan&&WasilaAndroid.stopAdhan()}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)try{adChk()}catch(e){}});
+function adUI(){adChk();$('#adSt').textContent=S.adOn?(APP?'الأذان مفعّل ويعمل والهاتف مقفول ✓':'التنبيه مفعّل ✓'):'التنبيه متوقف';$('#adOn').textContent=S.adOn?'إيقاف الأذان':'تفعيل الأذان';$('#adOn').className='btn'+(S.adOn?'':' pri');$('#adV').innerHTML=VOICES.map(v=>`<option value="${v[0]}">${v[1]}</option>`).join('');$('#adV').value=S.adV||'refaat';$('#preOn').checked=!!S.pre;$('#adName').textContent='';$('#adNote').textContent=APP?'':'في المتصفح يعمل الأذان والتطبيق مفتوح أو في الخلفية؛ وللأذان والهاتف مقفول استخدم نسخة أندرويد.'}
 function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('mushaf',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function idbPut(k,v){const db=await idb();return new Promise(r=>{const tx=db.transaction('f','readwrite');tx.objectStore('f').put(v,k);tx.oncomplete=r;tx.onerror=r})}
 async function idbGet(k){const db=await idb();return new Promise(r=>{const q=db.transaction('f').objectStore('f').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)})}
@@ -1583,6 +1611,7 @@ function applyTheme(){
   if(window.WBlue&&S.pgStyle==='blue')WBlue.art(r.dataset.read==='night');
 }
 $('#themeBtn').onclick=()=>{S.read=THEMES[(THEMES.indexOf(S.read)+1)%THEMES.length];save();applyTheme()};
+$('#wlSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.wLook=b.dataset.k;save();renderMore();toast('تم تغيير تصميم الويدجت')};
 $('#wSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.wStyle=b.dataset.k;save();renderMore();toast('تم تغيير شكل الويدجت')};
 $('#readSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.read=b.dataset.k;save();applyTheme()};
 function applyFs(){document.body.style.setProperty('--fs',S.fs+'px');for(const id of ['#fsRange','#fsRange2']){const r=$(id);if(r)r.value=S.fs}for(const id of ['#fsVal','#fsVal2']){const v=$(id);if(v)v.textContent=ar(S.fs)}}
@@ -1609,7 +1638,7 @@ document.addEventListener('click',async e=>{
 });
 function renderMore(){
   applyTheme();renderInstall();
-  $('#wRow').hidden=!APP;$$('#flSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===(S.flip||'curl')));$$('#tjSeg button').forEach(b=>{b.classList.toggle('on',b.dataset.k===tjMode());if(b.classList.contains('hovOnly'))b.hidden=!HOV});$$('#wSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===(S.wStyle||'solid')));
+  $('#wRow').hidden=!APP;$('#wlRow').hidden=!APP;$$('#wlSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===(S.wLook||'blue')));$$('#flSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===(S.flip||'curl')));$$('#tjSeg button').forEach(b=>{b.classList.toggle('on',b.dataset.k===tjMode());if(b.classList.contains('hovOnly'))b.hidden=!HOV});$$('#wSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===(S.wStyle||'solid')));
   $('#mWird').textContent=S.plan?ar(S.plan.days)+' يومًا':'';
   $('#mHifz').textContent=ar(Object.values(S.hifz).filter(Boolean).length)+' سورة';
   applyFs();
