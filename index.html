@@ -340,6 +340,10 @@ body.zen .qp .qln.q12{flex:1 1 auto;max-height:calc(var(--qh) * 15 * 1.45)}
 .qp .qbs{font-family:"QCF4_Hafs_01";text-align:center;text-align-last:center}
 /* البسملة ما تتمطّش: كروم/إيدج على ويندوز بيمدّ السطر المضبوط بالتطويل */
 .qp .ql.qbs{text-align:center;text-align-last:center;text-justify:none}
+/* البسملة صورة مقصوصة من نفس خط المصحف (حرف ويندوز بيترسم ملخبط) ولونها من لون الحبر */
+.qp .ql.qbs{position:relative;-webkit-text-fill-color:transparent}
+.qp .ql.qbs::after{content:"";position:absolute;left:50%;top:50%;width:9.89em;height:1.293em;max-width:100%;transform:translate(-50%,calc(-50% - .2em));background-color:currentColor;
+  -webkit-mask:url(data/basmala.png) center/contain no-repeat;mask:url(data/basmala.png) center/contain no-repeat;pointer-events:none}
 .qp .qsh{display:flex;align-items:center}
 .qsf{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;width:100%;height:calc(var(--qh) * .96);box-sizing:border-box;border:2px solid var(--bandInk);outline:1px solid color-mix(in srgb,var(--bandInk) 70%,transparent);outline-offset:2px;background:var(--band);overflow:hidden}
 .qsf::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bandInk);opacity:.32;-webkit-mask:var(--qpat) center/auto 100% repeat-x;mask:var(--qpat) center/auto 100% repeat-x}
