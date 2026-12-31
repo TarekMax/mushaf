@@ -594,6 +594,31 @@ input[type=checkbox].chk:checked::after{inset-inline-start:21px}
 /* عنوان الصفحة التي تجمع سورتين */
 .rhead2 .cart .nm,.cart-in .nm{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .cart.two .cart-in{padding:6px 30px}.cart.two .cart-in::before,.cart.two .cart-in::after{display:none}.cart.two .nm{font-size:clamp(17px,5.2vw,26px)!important}
+/* ===== صفحة المصحف ثابتة على قد الشاشة (الموبايل): من غير تمرير ولا أزرار تحتها ===== */
+html:has(body.pgfix),body.pgfix{height:100%;overflow:hidden;overscroll-behavior:none}
+body.pgfix{padding-bottom:0}
+body.pgfix:not(.zen) nav.tabs,body.pgfix #pgNav,body.pgfix #pgFoot,body.pgfix #nextRow,body.pgfix main>p.note,body.pgfix #hideHint,body.pgfix #tjLeg{display:none!important}
+body.pgfix:not(.zen) main{padding-top:8px;padding-bottom:0}
+body.pgfix:not(.zen) #v-read .rhead2{margin-bottom:2px}
+body.pgfix:not(.zen) #v-read .tbar{margin-bottom:6px;padding:4px}
+body.pgfix:not(.zen) #v-read .tbar .ib{height:40px;min-height:40px}
+body.pgfix:not(.zen) #v-read #rMeta{display:none}
+body.pgfix:not(.zen) #v-read .orn.page{height:var(--pgH,70vh);box-sizing:border-box;margin:0;display:flex;flex-direction:column;overflow:hidden}
+body.pgfix:not(.zen) #v-read .orn.page>#verses{flex:1 1 auto;min-height:0}
+body.pgfix #v-read .orn.page{touch-action:none}
+body.pgfix:not(.zen) .qp{max-width:var(--pgW,100%)!important}
+/* الضغط المطوّل بدل اللمسة: من غير تحديد نص ولا قائمة النسخ */
+#verses .ay,#verses .w{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#verses .w.wsel{background:color-mix(in srgb,var(--gold) 42%,transparent);border-radius:4px;box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 42%,transparent)}
+.shw{border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 9%,var(--paper));border-radius:14px;padding:10px 14px;margin:2px 0 12px}
+.shw .shwh{font-size:12.5px;color:var(--gold);font-weight:600;margin-bottom:2px}
+.shw .shwt{font:400 30px/1.7 "Amiri Quran","Amiri",serif;color:var(--ink)}
+.shw .shwm{font-size:16px;line-height:1.9}
+.shw .shwg{font-size:12.5px;color:var(--mute);margin-top:4px}
+.shw .src,#shMnSrc{font-size:12px;color:var(--mute);margin:6px 0 0}
+#shMn .mn{padding:6px 0;border-bottom:1px dashed var(--line);line-height:1.9}#shMn .mn:last-child{border-bottom:0}
+#shMn .mn b{font:400 19px/1.6 "Amiri Quran","Amiri",serif;color:var(--deep);margin-inline-end:6px}
+:root[data-read=night] #shMn .mn b{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -833,6 +858,7 @@ input[type=checkbox].chk:checked::after{inset-inline-start:21px}
 <div class="sheet" id="sheet" role="dialog" aria-label="خيارات الآية">
   <div class="muted" id="shRef" style="margin-bottom:4px"></div>
   <div class="qt" id="shText"></div>
+  <div class="shw" id="shWord" hidden></div>
   <div class="row">
     <button class="btn pri" id="shMark">حفظ علامة</button>
     <button class="btn" id="shLast">آخر موضع قراءة</button>
@@ -842,6 +868,7 @@ input[type=checkbox].chk:checked::after{inset-inline-start:21px}
   <h4>التفسير الميسّر</h4>
   <div id="shTaf"></div>
   <p class="muted" style="font-size:13px">المصدر: التفسير الميسّر — مجمع الملك فهد لطباعة المصحف الشريف</p>
+  <div id="shMnBox" hidden><h4>معاني كلمات الآية</h4><div id="shMn"></div><p id="shMnSrc"></p></div>
   <div id="shTr"></div>
 </div>
 <div class="sheet info" id="infoSheet" role="dialog" aria-label="عن السورة">
@@ -881,6 +908,7 @@ const TTL={index:'فهرس المصحف',read:'المصحف',search:'البحث 
 $('#hBack').onclick=()=>{const v=document.body.dataset.view;go(v==='read'?'index':v==='search'?'index':'home')};
 function show(v){
   if(document.body.classList.contains('zen')&&!/^(read|s-|p-)/.test(v||''))setZen(false,true);
+  if(!/^(read|s-|p-)/.test(v||''))pgFixSet(false);
   if(!Q.length)return;
   let view=v,s=0;
   const m=/^s-(\d+)(?:-(\d+))?$/.exec(v),mp=/^p-(\d+)$/.exec(v);
@@ -1059,6 +1087,22 @@ $('#qDl').onclick=async()=>{const btn=$('#qDl'),bar=$('#qDlBar');if(btn.disabled
 $('#tjSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;setTj(b.dataset.k);toast('تم الحفظ')};
 
 
+/* ---------- صفحة المصحف ثابتة على قد الشاشة ---------- */
+function pgFixSet(on){document.body.classList.toggle('pgfix',!!on);const R=document.documentElement.style;
+  if(on){scrollTo(0,0);pgFit()}else{R.removeProperty('--pgH');R.removeProperty('--pgW')}}
+function pgFit(){if(!document.body.classList.contains('pgfix')||document.body.classList.contains('zen'))return;
+  const R=document.documentElement,o=document.querySelector('#v-read .orn.page');if(!o||!$('#v-read').classList.contains('on'))return;
+  R.style.setProperty('--pgH',Math.max(260,Math.floor(innerHeight-(o.getBoundingClientRect().top+scrollY)-6))+'px');
+  const v=$('#verses'),q=v.querySelector('.qp');if(!q)return;R.style.removeProperty('--pgW');
+  const pr=q.querySelector('.qbf')||q.querySelector('.qln');if(!pr)return;
+  const W=q.getBoundingClientRect().width,ph=pr.getBoundingClientRect().height,fx=q.getBoundingClientRect().height-ph,ah=v.clientHeight,aw=v.clientWidth;
+  if(!W||!ph||!ah)return;let w=Math.min(aw,(ah-fx)*W/ph);R.style.setProperty('--pgW',Math.floor(w)+'px');
+  const h2=q.getBoundingClientRect().height,fx2=h2-pr.getBoundingClientRect().height;
+  if(h2>ah+1){w=Math.floor(w*(ah-fx2)/(h2-fx2));R.style.setProperty('--pgW',w+'px')}
+  if(window.WBlue&&q.closest('.blue'))WBlue.fit(v)}
+addEventListener('resize',()=>{clearTimeout(pgFit.t);pgFit.t=setTimeout(pgFit,120)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>pgFit());
+
 /* ---------- القراءة بملء الشاشة ---------- */
 function setZen(on,fromPop){
   if(on===document.body.classList.contains('zen'))return;
@@ -1068,16 +1112,24 @@ function setZen(on,fromPop){
     else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
   if(typeof sprSync==='function'&&sprSync()&&curPage)openPage(curPage);
   if(window.WBlue)requestAnimationFrame(()=>WBlue.zfit());
+  if(!on)requestAnimationFrame(pgFit);
   if(on){history.pushState({zen:1},'');toast('للخروج: زر الركن أو زر الرجوع')}
   else if(!fromPop&&history.state&&history.state.zen)history.back();
 }
 $('#zenBtn').onclick=()=>setZen(true);
-$('#setBtn').onclick=()=>{const r=$('#rset');r.hidden=!r.hidden;$('#setBtn').classList.toggle('on',!r.hidden);$('#setBtn').setAttribute('aria-expanded',!r.hidden)};
+$('#setBtn').onclick=()=>{const r=$('#rset');r.hidden=!r.hidden;$('#setBtn').classList.toggle('on',!r.hidden);$('#setBtn').setAttribute('aria-expanded',!r.hidden);requestAnimationFrame(pgFit)};
 $('#zenX').onclick=()=>setZen(false);
 // سحب التقليب من حافة الشاشة قد يفهمه أندرويد كإيماءة «رجوع»: نتجاهلها أثناء التقليب ونبقى في نفس الصفحة والوضع
 let flipGestT=-1e9,hashSkip=-1e9;const flipGuard=()=>performance.now()-flipGestT<900;
+// إيماءة الرجوع في أندرويد بتبدأ بلمسة على حافة الشاشة: لو جت وإحنا في صفحة المصحف نعتبرها تقليب صفحة مش خروج
+let edgeT=-1e9,edgeX=0;const edgeGuard=()=>performance.now()-edgeT<1500;
+addEventListener('touchstart',e=>{if(!curPage||!$('#v-read').classList.contains('on')||e.touches.length>1||e.target.closest('button,a,select,input,label,.sheet'))return;const x=e.touches[0].clientX;
+  if(x<40||x>innerWidth-40){edgeT=performance.now();edgeX=x}},{passive:true,capture:true});
+addEventListener('touchcancel',()=>{if(edgeGuard())edgeT=performance.now()},{passive:true,capture:true});
 addEventListener('popstate',()=>{const z=document.body.classList.contains('zen');
-  if(curPage&&flipGuard()){hashSkip=performance.now();try{history.pushState(z?{zen:1}:null,'','#p-'+curPage)}catch(e){}return}
+  if(curPage&&(flipGuard()||edgeGuard())){const ed=edgeGuard()&&!flipGuard()&&!flipBusy,dir=edgeX<innerWidth/2?1:-1;edgeT=-1e9;
+    hashSkip=performance.now();try{history.pushState(z?{zen:1}:null,'','#p-'+curPage)}catch(e){}
+    if(ed)setTimeout(()=>flip(dir),40);return}
   if(z){if(curPage){hashSkip=performance.now();try{history.replaceState(null,'','#p-'+curPage)}catch(e){}}setZen(false,true)}});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('zen'))setZen(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('zen'))setZen(false)});
@@ -1102,7 +1154,11 @@ const qReady=p=>!!QD&&p>=1&&p<=604&&qNeeds(p).every(f=>QFok.has(qFam(f)));
 const qLoad=p=>(!QD||p<1||p>604)?Promise.resolve():Promise.all(qNeeds(p).map(qFont));
 const within=(pr,ms)=>Promise.race([pr,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),ms))]);
 // صفحة بـ١٥ سطرًا: كل سطر يبدأ وينتهي بنفس كلمة المطبوع، وكل آية في span.ay (قد تمتد على أكثر من سطر)
-function qInner(p){const P=QD.p[p-1];let last=P.a[0];
+// عدد كلمات الآية في الصفحات السابقة (لو الآية بادئة قبل الصفحة دي)
+function qPrevW(p,s,a){let n=0;for(let q=p-1;q>=1;q--){let st=false;
+  QD.p[q-1].l.forEach(L=>{if(Array.isArray(L[0]))L.forEach(([s2,a2,t,k,e])=>{if(s2===s&&a2===a){n+=[...t].length-(e?1:0)-(k>0?k:0);if(k>=0)st=true}})});
+  if(st)break}return n}
+function qInner(p){const P=QD.p[p-1];let last=P.a[0];const WN={};
   P.l.forEach(L=>{if(L[0]==='h')last=L[1];else if(Array.isArray(L[0]))last=L[L.length-1][0]});
   const blue=qBlue(),side=p%2?'qR':'qL',sideL=`<small class="qsd">${p%2?'الصفحة اليمنى':'الصفحة اليسرى'}</small>`;let h=(blue?'':`<div class="qp ${side}"><div class="qhd"><span>الجزء ${ar(P.j)}، الحزب ${ar(P.z)}</span><span>${esc('سورة '+Q[last-1].name)}</span></div>`)+`<div class="qln${p<3?' q12':''}" style="font-family:'${qFam(P.f)}'">`;
   P.l.forEach((L,i)=>{
@@ -1110,8 +1166,9 @@ function qInner(p){const P=QD.p[p-1];let last=P.a[0];
     if(L[0]==='b'){h+=`<div class="ql qbs" aria-label="بسم الله الرحمن الرحيم">${L[1]}</div>`;return}
     const w=P.w[i];
     h+=`<div class="ql${w<13?' qc':''}"${w>QT?` style="font-size:${(QT/w).toFixed(4)}em"`:''}>`+L.map(([s,a,t,k,e])=>{const c=[...t],end=e?c.pop():'';
-      const pre=k>0?c.slice(0,k).join(' '):'',f=k>=0?c[k]:'',rest=(k>=0?c.slice(k+1):c).join(' ');
-      return `<span class="ay"${k>=0?` id="a-${s}-${a}"`:''} data-s="${s}" data-a="${a}">${pre?`<span class="e">${pre}</span> `:''}${f?`<span class="f">${f}</span> `:''}<span class="rest">${rest}</span>${end?` <span class="e">${end}</span>`:''}</span>`}).join(' ')+'</div>'});
+      const key=s+':'+a;if(WN[key]==null)WN[key]=k>=0?0:qPrevW(p,s,a);let n=WN[key];const W=g=>`<span class="w" data-w="${++n}">${g}</span>`;
+      const pre=k>0?c.slice(0,k).join(' '):'',f=k>=0?c[k]:'',f2=f?W(f):'',rest=(k>=0?c.slice(k+1):c).map(W).join(' ');WN[key]=n;
+      return `<span class="ay"${k>=0?` id="a-${s}-${a}"`:''} data-s="${s}" data-a="${a}">${pre?`<span class="e">${pre}</span> `:''}${f?`<span class="f">${f2}</span> `:''}<span class="rest">${rest}</span>${end?` <span class="e">${end}</span>`:''}</span>`}).join(' ')+'</div>'});
   if(blue){WBlue.art(qNight());return WBlue.wrap(p,P,p<604?QD.p[p].a:null,h+'</div>',{ar,side,sideL,name:esc('سورة '+Q[(p<3?p:last)-1].name)})}
   return h+`</div><div class="qft"><span>${ar(p)}</span>${sideL}</div></div>`}
 const aySame=el=>el.dataset.s?$$(`#verses .ay[data-s="${el.dataset.s}"][data-a="${el.dataset.a}"]`):[el];
@@ -1151,7 +1208,7 @@ async function openPage(p,hl){
   $('#basm').hidden=true;$('#basm').textContent='';$('#infoBtn').hidden=false;
   applyFs();
   const box=$('#verses');box.className='qt pg'+(S.hide?' hide':'');
-  box.innerHTML=pageView(p);sprFit();if(qp&&window.WBlue){WBlue.fit(box);WBlue.zfit()}
+  box.innerHTML=pageView(p);sprFit();pgFixSet(qp&&!SPR());if(qp&&window.WBlue){WBlue.fit(box);WBlue.zfit()}
   $('#pgFoot').hidden=qp;$('#pgNo').textContent=ar(p);
   if(qp)for(const n of[p+1,p-1,p+2,p-2,p+3,p-3])qLoad(n).catch(()=>{});
   delete box.dataset.tj;applyTj();
@@ -1161,7 +1218,7 @@ async function openPage(p,hl){
   $('#pgBtn').title='عرض السور';$('#pgBtn').classList.add('on');
   S.last={s:first.s,a:first.a};save();
   if(pfAfter){const f=pfAfter;pfAfter=null;requestAnimationFrame(()=>requestAnimationFrame(f))}else if(flipIn)flipInAnim();else if(!flipBusy)oReset(PF());
-  requestAnimationFrame(()=>{const el=hl&&$('#a-'+hl.s+'-'+hl.a);if(el){el.scrollIntoView({block:'center'});const g=aySame(el);g.forEach(x=>x.classList.add('sel'));setTimeout(()=>g.forEach(x=>x.classList.remove('sel')),2200)}else{scrollTo(0,pfScroll==null?0:pfScroll);pfScroll=null}});
+  requestAnimationFrame(()=>{const el=hl&&$('#a-'+hl.s+'-'+hl.a);if(el){el.scrollIntoView({block:'center'});const g=aySame(el);g.forEach(x=>x.classList.add('sel'));setTimeout(()=>g.forEach(x=>x.classList.remove('sel')),2200)}else{scrollTo(0,pfScroll==null||document.body.classList.contains('pgfix')?0:pfScroll);pfScroll=null}});
 }
 $('#pgBtn').onclick=()=>{S.pg=!curPage;save();
   if(S.pg){let a=1;const vs=[...$$('#verses .ay')].find(e=>e.getBoundingClientRect().top>60);if(vs)a=+vs.dataset.a;openPageFor(cur,a);toast('عرض الصفحات كمصحف المدينة — اسحب يمينًا ويسارًا للتقليب')}
@@ -1299,7 +1356,7 @@ function flip(dir){
 
 /* ---------- reader ---------- */
 async function openSura(s,a){
-  s=Math.min(114,Math.max(1,s));cur=s;const c=Q[s-1];
+  pgFixSet(false);s=Math.min(114,Math.max(1,s));cur=s;const c=Q[s-1];
   $('#rName').textContent='سورة '+c.name;$('#rName').closest('.cart').classList.remove('two');document.title=c.name+' — الوسيلة';
   $('#rMeta').textContent=`${c.type==='meccan'?'مكية':'مدنية'} · ${ar(c.total_verses)} آية · الجزء ${ar(juzOf(s,1))}`;
   $('#basm').textContent=(s!==1&&s!==9)?Q[0].verses[0].text:'';
@@ -1977,14 +2034,31 @@ document.addEventListener('click',e=>{
   if(g){if(g.dataset.hide){S.hide=true;save()}go(g.dataset.go);return}
   const d=e.target.closest('[data-del]');if(d){S.marks.splice(+d.dataset.del,1);save();renderHome();return}
   const ay=e.target.closest('#verses .ay');
-  if(ay){const a=+ay.dataset.a;if(ay.dataset.s)cur=+ay.dataset.s;
+  if(ay){if(performance.now()-lpDone<800)return; // الضغط المطوّل فتح الخيارات بالفعل
     if(S.hide&&!ay.classList.contains('rev')){aySame(ay).forEach(x=>x.classList.add('rev'));return}
-    selA=a;$$('#verses .ay.sel').forEach(x=>x.classList.remove('sel'));aySame(ay).forEach(x=>x.classList.add('sel'));
-    openSheet(a);}
+    if((S.lpTip|0)<3){S.lpTip=(S.lpTip|0)+1;save();toast('اضغط مطوّلًا على الكلمة لمعناها ولخيارات الآية')}}
 });
-function closeSheet(){$('#sheet').classList.remove('on');$('#infoSheet').classList.remove('on');$('#scrim').classList.remove('on');document.body.classList.remove('panel');$$('#verses .ay.sel').forEach(x=>x.classList.remove('sel'))}
-async function openSheet(a){
-  const v=Q[cur-1].verses[a-1];
+/* الضغط المطوّل على كلمة: يختار الآية ويعرض معنى الكلمة (اللمسة العادية ما بتختارش حاجة) */
+let lpT=0,lpX=0,lpY=0,lpEl=null,lpDone=-1e9;
+function lpCancel(){clearTimeout(lpT);lpT=0;lpEl=null}
+let lpEat=0;// اللمسة اللي فتحت الخيارات ما تقفلهاش لما الصباع يتشال
+document.addEventListener('pointerdown',()=>{lpEat=0},true);
+document.addEventListener('click',e=>{if(lpEat&&performance.now()-lpEat<5000){lpEat=0;e.stopPropagation();e.preventDefault()}},true);
+function lpFire(el){lpT=0;const ay=el&&el.closest&&el.closest('#verses .ay');if(!ay||flipBusy||PFS)return;lpDone=lpEat=performance.now();
+  try{if(APP&&WasilaAndroid.haptic)WasilaAndroid.haptic();else if(navigator.vibrate)navigator.vibrate(12)}catch(_){}
+  const a=+ay.dataset.a;if(ay.dataset.s)cur=+ay.dataset.s;selA=a;
+  $$('#verses .ay.sel').forEach(x=>x.classList.remove('sel'));$$('#verses .w.wsel').forEach(x=>x.classList.remove('wsel'));aySame(ay).forEach(x=>x.classList.add('sel'));
+  const w=el.closest('.w');if(w)w.classList.add('wsel');openSheet(a,w?+w.dataset.w:0)}
+{const vb=$('#verses');
+  vb.addEventListener('pointerdown',e=>{if(e.button>0||!e.isPrimary)return;lpCancel();if(!e.target.closest('.ay')||flipBusy)return;
+    lpEl=e.target;lpX=e.clientX;lpY=e.clientY;const el=lpEl;lpT=setTimeout(()=>lpFire(el),450)});
+  vb.addEventListener('pointermove',e=>{if(lpT&&Math.hypot(e.clientX-lpX,e.clientY-lpY)>10)lpCancel()});
+  for(const t of['pointerup','pointercancel'])vb.addEventListener(t,lpCancel);
+  vb.addEventListener('contextmenu',e=>{if(!e.target.closest('.ay'))return;e.preventDefault();
+    if(lpT){const el=lpEl;lpCancel();lpFire(el)}else if(performance.now()-lpDone>800)lpFire(e.target)})}
+function closeSheet(){$('#sheet').classList.remove('on');$('#infoSheet').classList.remove('on');$('#scrim').classList.remove('on');document.body.classList.remove('panel');$$('#verses .ay.sel').forEach(x=>x.classList.remove('sel'));$$('#verses .w.wsel').forEach(x=>x.classList.remove('wsel'))}
+async function openSheet(a,wi){
+  const v=Q[cur-1].verses[a-1];mnShow(cur,a,wi||0);
   $('#shRef').textContent=ref(cur,a);$('#shText').textContent=v.text;
   $('#shMark').textContent=S.marks.some(m=>m.s===cur&&m.a===a)?'إزالة العلامة':'حفظ علامة';
   $('#sheet').classList.add('on');$('#scrim').classList.add('on');document.body.classList.add('panel');$('#sheet').scrollTop=0;
@@ -1994,6 +2068,40 @@ async function openSheet(a){
   if(selA!==a||cur!==s0)return;
   t.textContent=txt||'تعذّر تحميل التفسير. يحتاج اتصالًا بالإنترنت أول مرة فقط.';t.style.color=txt?'':'var(--mute)';
 }
+/* ---------- معاني الكلمات (غريب القرآن) من الموسوعة القرآنية quranpedia.net ---------- */
+// الكتب المفضلة بالترتيب: السراج في بيان غريب القرآن (الخضيري)، ثم كلمات القرآن (حسنين مخلوف)
+const QPA='https://api.quranpedia.net/v2/ayahs/',QPC={},MNB=[491,1424];
+function qpGet(k,what){const u=QPA+k+'/'+what;return QPC[u]||(QPC[u]=fetch(u).then(r=>{if(!r.ok)throw new Error('http');return r.json()}).then(j=>j.data||[]).catch(e=>{delete QPC[u];throw e}))}
+const wn=t=>String(t||'').replace(/\u0670/g,'ا').replace(/[\u0610-\u061A\u064B-\u065F\u06D6-\u06ED\u0640\u08D3-\u08FF]/g,'').replace(/[ٱأإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'').replace(/[^\u0621-\u064A]+/g,' ').replace(/(.)\1+/g,'$1').trim();
+const wcore=x=>x.length>3?x.replace(/^(وال|فال|بال|كال|لل|ال|و|ف)/,''):x;
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
+const mnRank=b=>{const i=MNB.indexOf(b&&b.book&&b.book.id);return i<0?0:(MNB.length-i)*6};
+function mnFind(wt,books){const t=wn(wt),tc=wcore(t);if(!t)return null;let best=null,bs=0;
+  for(const b of books)for(const e of(b.words||[])){const toks=wn(e.text).split(' ').filter(Boolean);let sc=0;
+    if(toks.length===1&&toks[0]===t)sc=100;else if(toks.includes(t))sc=80;else if(tc.length>=2&&toks.some(x=>wcore(x)===tc))sc=70;
+    else if(tc.length>=3&&toks.some(x=>lev(wcore(x),tc)<=(tc.length>=6?2:1)))sc=50;
+    if(sc){sc+=mnRank(b)-(toks.length>1?4:0);if(sc>bs){bs=sc;best={e,b}}}}
+  return best}
+const cut=(t,n)=>{t=String(t||'').trim();return t.length>n?t.slice(0,n).replace(/\s+\S*$/,'')+'…':t};
+async function mnShow(s,a,wi){const box=$('#shWord'),lb=$('#shMnBox'),ok=()=>cur===s&&selA===a&&$('#sheet').classList.contains('on');
+  box.hidden=!wi;lb.hidden=true;$('#shMn').innerHTML='';
+  if(wi)box.innerHTML='<div class="shwh">معنى الكلمة</div><div class="muted">جارٍ تحميل معنى الكلمة…</div>';
+  let books=null,words=null;
+  try{[books,words]=await Promise.all([qpGet(s+':'+a,'word-meanings'),wi?qpGet(s+':'+a,'words').catch(()=>null):null])}
+  catch(e){if(ok()&&wi)box.innerHTML='<div class="shwh">معنى الكلمة</div><div class="muted">معاني الكلمات تحتاج اتصالًا بالإنترنت أول مرة، وبعدها تفتح بدونه.</div>';return}
+  if(!ok())return;
+  // قائمة معاني كلمات الآية من أنسب كتاب
+  const pick=MNB.map(id=>books.find(b=>b.book&&b.book.id===id&&(b.words||[]).length)).find(Boolean)||books.find(b=>(b.words||[]).length);
+  if(pick){$('#shMn').innerHTML=pick.words.map(x=>`<div class="mn"><b>${esc(x.text)}</b>${esc(cut(x.meaning,260))}</div>`).join('');
+    $('#shMnSrc').textContent='المصدر: «'+(pick.book.name_ar||'')+'»'+(pick.book.author_ar?' — '+pick.book.author_ar:'')+'، عن الموسوعة القرآنية quranpedia.net';lb.hidden=false}
+  if(!wi)return;
+  const W=words&&words.find(x=>x.position===wi);
+  if(!W){box.innerHTML='<div class="shwh">معنى الكلمة</div><div class="muted">تعذّر تحديد الكلمة، راجع معاني كلمات الآية تحت.</div>';return}
+  const m=mnFind(W.text,books),st=(W.segments||[]).find(x=>x.role==='stem');
+  box.innerHTML='<div class="shwh">معنى الكلمة</div><div class="shwt">'+esc(W.text)+'</div>'+
+    (m?`<div class="shwm">${m.e.text&&wn(m.e.text)!==wn(W.text)?'<b>'+esc(m.e.text)+'</b>: ':''}${esc(cut(m.e.meaning,320))}</div><p class="src">«${esc(m.b.book.name_ar||'')}»${m.b.book.author_ar?' — '+esc(m.b.book.author_ar):''}</p>`
+      :'<div class="shwm muted">ليست من الكلمات الغريبة في كتب معاني القرآن، ومعناها مشروح في التفسير تحت.</div>')+
+    (st&&st.description_ar?`<div class="shwg">${esc(st.description_ar)}</div><p class="src">الإعراب الصرفي: Quranic Arabic Corpus (corpus.quran.com)</p>`:'')}
 /* tafsir: per-ayah, or from the full offline copy if downloaded */
 const TAF_ALL='https://api.alquran.cloud/v1/quran/ar.muyassar';let TAF=null;
 async function loadTafAll(fromNet){
@@ -2050,6 +2158,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)
     let c=0;
     Q.forEach(ch=>ch.verses.forEach(v=>{c+=v.text.length;FLAT.push({s:ch.id,a:v.id,t:v.text,c,n:norm(v.text.replace(/ٰ/g,'')),n2:norm(v.text.replace(/ٰ/g,'ا'))})}));
     $('#load').remove();$('#stat').textContent=`${ar(Q.length)} سورة · ${ar(FLAT.length)} آية`;
+    {const h=location.hash;if(history.length<=1&&h&&h!=='#home'){try{history.replaceState(null,'','#home');history.pushState(null,'',h)}catch(e){}}}
     show(location.hash.slice(1)||'home');renderInstall();
     tick();setInterval(tick,1000);
   }catch(err){$('#load').innerHTML='<p>تعذّر تحميل نص المصحف. أول تشغيل يحتاج اتصالًا بالإنترنت، وبعدها يعمل التطبيق بدونه.</p><button class="btn pri" onclick="location.reload()">إعادة المحاولة</button>'}
