@@ -1,0 +1,20 @@
+/* طبقة الحركة — نسخة تجريبية */
+@property --p{syntax:"<number>";inherits:true;initial-value:0}
+.fx .zk{transition:transform .08s ease,background-color .15s,box-shadow .15s,opacity .3s,--p .4s cubic-bezier(.22,1,.36,1)}
+.zk .c{position:relative}
+.fxh{position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold);pointer-events:none}
+.seg.fxs{position:relative;isolation:isolate}
+.seg.fxs button{transition:none}
+.seg.fxs button.on{background:none;box-shadow:none}
+.fxp{position:absolute;z-index:-1;border-radius:9px;background:var(--deep);pointer-events:none}
+.fxg{display:none}
+@media(max-width:999.98px){
+ .fx .sheet{transition:transform .42s cubic-bezier(.22,1,.36,1);padding-top:0}
+ .fx .fxg{display:block;position:sticky;top:0;z-index:2;height:28px;margin:0 -16px;background:var(--paper);touch-action:none;cursor:grab}
+ .fxg::before{content:"";position:absolute;left:50%;top:11px;width:44px;height:5px;margin-left:-22px;border-radius:9px;background:color-mix(in srgb,var(--mute) 45%,transparent)}
+ .fx .scrim{display:block;opacity:0;visibility:hidden;transition:opacity .28s,visibility 0s .28s}
+ .fx .scrim.on{opacity:1;visibility:visible;transition:opacity .28s}
+}
+#fxT{position:fixed;left:10px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:7;min-height:36px;padding:0 13px;border:0;border-radius:99px;background:#14213D;color:#FFE9AE;font:600 12px/1 "Noto Kufi Arabic",system-ui,sans-serif;box-shadow:0 4px 14px #0004}
+@media(min-width:900px){#fxT{bottom:14px}}
+body[data-view=read] #fxT,body.zen #fxT{display:none}
