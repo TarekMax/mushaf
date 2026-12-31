@@ -2079,7 +2079,8 @@ const mnRank=b=>{const i=MNB.indexOf(b&&b.book&&b.book.id);return i<0?0:(MNB.len
 function mnFind(wt,books){const t=wn(wt),tc=wcore(t);if(!t)return null;let best=null,bs=0;
   for(const b of books)for(const e of(b.words||[])){const toks=wn(e.text).split(' ').filter(Boolean);let sc=0;
     if(toks.length===1&&toks[0]===t)sc=100;else if(toks.includes(t))sc=80;else if(tc.length>=2&&toks.some(x=>wcore(x)===tc))sc=70;
-    else if(tc.length>=3&&toks.some(x=>lev(wcore(x),tc)<=(tc.length>=6?2:1)))sc=50;
+    else if(tc.length>=4&&toks.some(x=>lev(wcore(x),tc)<=(tc.length>=6?2:1)))sc=50;
+    if(sc&&toks.length>1&&t.length<4)sc=0; // كلمة قصيرة شائعة (وما، من…) جوه عبارة طويلة: مش هي المقصودة
     if(sc){sc+=mnRank(b)-(toks.length>1?4:0);if(sc>bs){bs=sc;best={e,b}}}}
   return best}
 const cut=(t,n)=>{t=String(t||'').trim();return t.length>n?t.slice(0,n).replace(/\s+\S*$/,'')+'…':t};
