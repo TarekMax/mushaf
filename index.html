@@ -2440,7 +2440,8 @@ addEventListener('hashchange',()=>{if(performance.now()-hashSkip<600){if(curPage
 
 /* ---------- boot ---------- */
 applyTheme();applyFs();syncApp();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+const BUNDLED=(()=>{try{return !!(window.WasilaAndroid&&WasilaAndroid.bundled&&WasilaAndroid.bundled())}catch(e){return false}})();
+if('serviceWorker' in navigator&&location.protocol==='https:'){if(BUNDLED)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});else navigator.serviceWorker.register('sw.js').catch(()=>{})}
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
 (async()=>{
   try{
