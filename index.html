@@ -1732,16 +1732,16 @@ function radBarUI(){const bar=$('#radBar');if(!bar)return;const c=RAD.cur;bar.hi
   $('#rbPlay').innerHTML=RAD.st==='play'||RAD.st==='load'?R_PAUSE:R_PLAY;const m=$('#mRad');if(m)m.textContent=RAD.st==='play'?'شغّالة الآن':''}
 function radUI(){radBarUI();radHomeUI();if(document.body.dataset.view==='radio')renderRad()}
 function radFind(u){return radAll().find(s=>s.u===u)||(RAD.cur&&RAD.cur.u===u?RAD.cur:null)}
-function radPlay(s){if(!s)return;RAD.cur=s;RAD.st='load';S.radLast=s;save();
+function radPlay(s){if(!s)return;RAD.cur=s;RAD.st='load';RAD.fb=false;S.radLast=s;save();
   let nat=false;if(rNative()){try{nat=WasilaAndroid.radioPlay(s.u,s.n)!==false}catch(e){}}
-  if(nat)radPollOn();
-  else{if(!rAud){rAud=new Audio();rAud.preload='none';
+  if(nat)radPollOn();else radHtml(s);radUI()}
+// تشغيل من داخل الصفحة (وبديل لو مشغّل الموبايل ما قدرش يفتح المحطة)
+function radHtml(s){if(!rAud){rAud=new Audio();rAud.preload='none';
       rAud.addEventListener('playing',()=>{RAD.st='play';radUI()});rAud.addEventListener('waiting',()=>{if(RAD.st!=='idle'){RAD.st='load';radUI()}});
       rAud.addEventListener('error',()=>{if(RAD.st!=='idle'){RAD.st='err';radUI();toast('تعذّر تشغيل الإذاعة — تأكد من الإنترنت')}});}
     rAud.src=s.u;rAud.play().catch(()=>{RAD.st='err';radUI()});
     if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:s.n,artist:'الوسيلة — بث مباشر',artwork:[{src:'/icon-512.png',sizes:'512x512',type:'image/png'}]});
       navigator.mediaSession.setActionHandler('pause',()=>radPause());navigator.mediaSession.setActionHandler('play',()=>radPlay(RAD.cur));navigator.mediaSession.setActionHandler('stop',()=>radStop())}catch(e){}}}
-  radUI()}
 function radPause(){if(rNative()){try{WasilaAndroid.radioStop()}catch(e){}}if(rAud){try{rAud.pause();rAud.removeAttribute('src');rAud.load()}catch(e){}}RAD.st='idle';radSleep(0,true);radUI()}
 function radStop(){radPause();RAD.cur=null;radUI()}
 function radToggle(){if(!RAD.cur)return radPlay(S.radLast||R_LIVE[0]);if(RAD.st==='play'||RAD.st==='load')radPause();else radPlay(RAD.cur)}
@@ -1753,6 +1753,7 @@ function radSleep(m,quiet){clearTimeout(rSleepT);RAD.sleepMin=m;RAD.sleepAt=m?Da
 function radPollOn(){if(rPoll)return;rPoll=setInterval(()=>{if(!rNative()){clearInterval(rPoll);rPoll=0;return}
   let st={};try{st=JSON.parse(WasilaAndroid.radioState()||'{}')}catch(e){}
   const m={1:'load',2:'play',3:'err'}[st.st]||'idle';
+  if(m==='err'&&RAD.cur&&!RAD.fb){RAD.fb=true;clearInterval(rPoll);rPoll=0;RAD.st='load';radHtml(RAD.cur);radUI();return}
   if(st.url&&(!RAD.cur||RAD.cur.u!==st.url))RAD.cur=radFind(st.url)||{u:st.url,n:st.name||'الإذاعة',d:''};
   RAD.sleepAt=st.sleepAt||0;
   if(m!==RAD.st){RAD.st=m;radUI()}else if(document.body.dataset.view==='radio')radNowUI();
