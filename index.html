@@ -444,6 +444,27 @@ body.zen .qp .qln.q12{flex:1 1 auto;max-height:calc(var(--qh) * 15 * 1.45)}
 body[data-view=radio] #radBar,body.zen #radBar{display:none}
 body:has(#radBar:not([hidden])){padding-bottom:calc(140px + env(safe-area-inset-bottom))}
 @media(min-width:900px){#radBar{bottom:18px}body:has(#radBar:not([hidden])){padding-bottom:80px}}
+.imh{display:flex;align-items:center;gap:12px;margin-bottom:12px}.imh svg{width:44px;height:44px;color:#C9962F;flex:none}
+.imh h2{margin:0}.imh .muted{font-size:13px}
+#imOff button{padding:4px 10px}
+.imtd{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.imtd>div{flex:1;min-width:120px;background:linear-gradient(135deg,#123a5c,#1C5795);color:#fff;border-radius:16px;padding:10px 14px}
+.imtd small{display:block;opacity:.8;font-size:12px}.imtd b{font-size:16px}
+.imw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.imt{width:100%;border-collapse:collapse;font-size:13px;min-width:640px;text-align:center}
+.imt th{position:sticky;top:0;background:#1C5795;color:#fff;font-weight:600;padding:8px 4px;line-height:1.3}
+.imt th.hl{background:#C9962F;color:#1d1204}
+.imt td{padding:6px 4px;border-top:1px solid var(--line);white-space:nowrap}.imt td small{color:var(--mute);font-size:11px}
+.imt td.hl{font-weight:700;color:#8a5a10;background:rgba(201,150,47,.08)}
+.imt tr:nth-child(even) td{background-color:rgba(28,87,149,.03)}
+.imt tr.td td{background:#FFF2D6;font-weight:700}
+@media(max-width:620px){.imt .x{display:none}.imt{min-width:0;font-size:12.5px}.imt td{padding:6px 2px}.imt td.dy{white-space:normal}}
+@media print{.imt .x{display:table-cell!important}}
+.imLnk{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;background:linear-gradient(135deg,#123a5c,#1C5795);color:#fff;border-radius:16px;padding:10px 14px;margin:10px 0 16px}
+.imLnk svg{width:26px;height:26px;color:#F3C768;flex:none}.imLnk b{font-weight:700}.imLnk span{margin-inline-start:auto;font-size:12.5px;opacity:.85}
+@media print{body *{visibility:hidden!important}#v-imsak,#v-imsak *{visibility:visible!important}#v-imsak{position:absolute;inset:0;padding:10px}
+  #v-imsak .row,#imToday{display:none!important}.imw{overflow:visible;border:0}.imt{min-width:0;font-size:11px}.imt th{position:static;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .imt th.hl,.imt tr.td td,.imt td.hl{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .qft{text-align:center;font:400 15px/1.4 "Amiri",serif;color:var(--mute);margin-top:6px;position:relative}
 /* الصفحة اليمنى (الفردية) والصفحة اليسرى (الزوجية) كما في مصحف المدينة: الكعب في الناحية الداخلية + علامة صغيرة */
 .qft .qsd{position:absolute;bottom:1px;display:inline-flex;align-items:center;gap:5px;font:400 11px/1.4 "Noto Kufi Arabic",sans-serif;color:var(--mute);opacity:.8;white-space:nowrap}
@@ -765,6 +786,7 @@ body.pgfix:not(.zen) .qp{max-width:var(--pgW,100%)!important}
   <div>
   <div id="cont"></div>
   <nav class="qgrid" aria-label="الوصول السريع"><a href="#index"><svg class="tl2" viewBox="0 0 64 70" style="--c:#0F6B57" aria-hidden="true"><use href="#arch"/><use href="#g-mushaf" x="12" y="18" width="40" height="40"/></svg><span>المصحف</span></a><a href="#index" data-topics="1"><svg class="tl2" viewBox="0 0 64 70" style="--c:#0F6B57" aria-hidden="true"><use href="#arch"/><use href="#g-topics" x="12" y="18" width="40" height="40"/></svg><span>المواضيع</span></a><a href="#wird"><svg class="tl2" viewBox="0 0 64 70" style="--c:#0F6B57" aria-hidden="true"><use href="#arch"/><use href="#g-khatma" x="12" y="18" width="40" height="40"/></svg><span>الختمة</span></a><a href="#hifz"><svg class="tl2" viewBox="0 0 64 70" style="--c:#0F6B57" aria-hidden="true"><use href="#arch"/><use href="#g-hifz" x="12" y="18" width="40" height="40"/></svg><span>الحفظ</span></a><a href="#prayer"><svg class="tl2" viewBox="0 0 64 70" style="--c:#1C5795" aria-hidden="true"><use href="#arch"/><use href="#g-times" x="12" y="18" width="40" height="40"/></svg><span>المواقيت</span></a><a href="#prayer" data-qb="1"><svg class="tl2" viewBox="0 0 64 70" style="--c:#1C5795" aria-hidden="true"><use href="#arch"/><use href="#g-qibla" x="12" y="18" width="40" height="40"/></svg><span>القبلة</span></a><a href="#adhkar" data-zq="auto"><svg class="tl2" viewBox="0 0 64 70" style="--c:#6B3A8F" aria-hidden="true"><use href="#arch"/><use href="#g-adhkar" x="12" y="18" width="40" height="40"/></svg><span>الأذكار</span></a><a href="#adhkar" data-zq="hisn"><svg class="tl2" viewBox="0 0 64 70" style="--c:#6B3A8F" aria-hidden="true"><use href="#arch"/><use href="#g-hisn" x="12" y="18" width="40" height="40"/></svg><span>حصن المسلم</span></a><a href="#adhkar" data-zq="tas"><svg class="tl2" viewBox="0 0 64 70" style="--c:#6B3A8F" aria-hidden="true"><use href="#arch"/><use href="#g-tasbih" x="12" y="18" width="40" height="40"/></svg><span>المسبحة</span></a><a href="#hadith"><svg class="tl2" viewBox="0 0 64 70" style="--c:#A3432F" aria-hidden="true"><use href="#arch"/><use href="#g-hadith" x="12" y="18" width="40" height="40"/></svg><span>الأحاديث</span></a><a href="#sira"><svg class="tl2" viewBox="0 0 64 70" style="--c:#A3432F" aria-hidden="true"><use href="#arch"/><use href="#g-sira" x="12" y="18" width="40" height="40"/></svg><span>السيرة</span></a><a href="#mawarith"><svg class="tl2" viewBox="0 0 64 70" style="--c:#A3432F" aria-hidden="true"><use href="#arch"/><use href="#g-mawarith" x="12" y="18" width="40" height="40"/></svg><span>المواريث</span></a></nav>
+  <a class="imLnk" href="#imsak" id="imHome" hidden></a>
   <div id="radHome"></div>
   <h3>العلامات المحفوظة</h3>
   <div id="marks"></div>
@@ -846,6 +868,7 @@ body.pgfix:not(.zen) .qp{max-width:var(--pgW,100%)!important}
   <div class="row" style="justify-content:space-between;margin-bottom:12px"><select id="city" aria-label="المدينة" style="flex:1;min-width:170px"></select><button class="btn" id="gpsBtn">موقعي الحالي</button><div class="muted" id="pDate" style="text-align:end;width:100%"></div></div>
   <div class="cols"><div>
   <div class="pl" id="pGrid"></div>
+  <a class="imLnk" href="#imsak" id="imLnk"></a>
 
   <h3>الأذان</h3>
   <div class="card">
@@ -890,6 +913,15 @@ body.pgfix:not(.zen) .qp{max-width:var(--pgW,100%)!important}
   <div id="hdBox"></div>
   <p class="src">المصدر: نصوص الكتب من مشروع hadith-api المفتوح (fawazahmed0) — ترقيم الأحاديث بحسب الطبعات المشهورة.</p>
 </section>
+<section id="v-imsak">
+  <div class="imh"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M27 6a15 15 0 1 0 7 21A12 12 0 1 1 27 6z" fill="currentColor"/><path d="m31 9 .9 2.3 2.4.2-1.8 1.6.6 2.4-2.1-1.3-2.1 1.3.6-2.4-1.8-1.6 2.4-.2z" fill="currentColor"/></svg>
+    <div><h2 id="imTtl">إمساكية رمضان</h2><div id="imSub" class="muted"></div></div></div>
+  <div class="row" style="margin-bottom:10px"><select id="imCity" aria-label="المدينة" style="flex:1;min-width:170px"></select><button class="btn" id="imGps">موقعي الحالي</button></div>
+  <div class="row" style="margin-bottom:12px;align-items:center"><span class="muted">الإمساك قبل الفجر بـ</span><div class="seg" id="imOff"><button data-k="5">٥ د</button><button data-k="10">١٠ د</button><button data-k="15">١٥ د</button><button data-k="20">٢٠ د</button></div><button class="btn" id="imPrint" style="margin-inline-start:auto">طباعة / حفظ PDF</button></div>
+  <div id="imToday"></div>
+  <div class="imw"><table class="imt" id="imTbl"></table></div>
+  <p class="src" id="imSrc"></p>
+</section>
 <section id="v-radio">
   <div id="radNow"></div>
   <h3>البث المباشر</h3><div class="rlist" id="radLive"></div>
@@ -922,6 +954,7 @@ body.pgfix:not(.zen) .qp{max-width:var(--pgW,100%)!important}
 <section id="v-more">
   <h2>المزيد</h2>
   <div class="card" style="padding:4px 16px">
+    <a class="lnk" href="#imsak"><svg class="tls" viewBox="0 0 64 70" style="--c:#1C5795" aria-hidden="true"><use href="#arch"/><use href="#g-times" x="12" y="18" width="40" height="40"/></svg><b>إمساكية رمضان</b><span class="muted" id="mImsak"></span><svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></a>
     <a class="lnk" href="#radio"><svg class="tls" viewBox="0 0 64 70" style="--c:#0F6B57" aria-hidden="true"><use href="#arch"/><use href="#g-radio" x="12" y="18" width="40" height="40"/></svg><b>إذاعات القرآن الكريم</b><span class="muted" id="mRad"></span><svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></a>
     <a class="lnk" href="#hadith"><svg class="tls" viewBox="0 0 64 70" style="--c:#A3432F" aria-hidden="true"><use href="#arch"/><use href="#g-hadith" x="12" y="18" width="40" height="40"/></svg><b>الأحاديث النبوية</b><svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
     <a class="lnk" href="#sira"><svg class="tls" viewBox="0 0 64 70" style="--c:#A3432F" aria-hidden="true"><use href="#arch"/><use href="#g-sira" x="12" y="18" width="40" height="40"/></svg><b>السيرة النبوية</b><svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
@@ -1006,7 +1039,7 @@ const ref=(s,a)=>`سورة ${sName(s)} — آية ${ar(a)}`;
 const norm=t=>t.replace(/[ؐ-ًؚ-ٟۖ-ۭـ]/g,'').replace(/[ٱأإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
 
 /* ---------- views ---------- */
-const TTL={radio:'إذاعات القرآن',index:'فهرس المصحف',read:'المصحف',search:'البحث في القرآن',wird:'الختمة والورد',hifz:'متابعة الحفظ',prayer:'مواقيت الصلاة',adhkar:'الأذكار',more:'المزيد',sira:'السيرة النبوية',mawarith:'حاسبة المواريث',hadith:'الأحاديث النبوية'};
+const TTL={imsak:'إمساكية رمضان',radio:'إذاعات القرآن',index:'فهرس المصحف',read:'المصحف',search:'البحث في القرآن',wird:'الختمة والورد',hifz:'متابعة الحفظ',prayer:'مواقيت الصلاة',adhkar:'الأذكار',more:'المزيد',sira:'السيرة النبوية',mawarith:'حاسبة المواريث',hadith:'الأحاديث النبوية'};
 $('#hBack').onclick=()=>{const v=document.body.dataset.view;go(v==='read'?'index':v==='search'?'index':'home')};
 function show(v){
   if(document.body.classList.contains('zen')&&!/^(read|s-|p-)/.test(v||''))setZen(false,true);
@@ -1016,12 +1049,12 @@ function show(v){
   const m=/^s-(\d+)(?:-(\d+))?$/.exec(v),mp=/^p-(\d+)$/.exec(v);
   if(m){view='read';s=+m[1];}
   if(mp)view='read';
-  if(!['home','index','read','search','wird','hifz','prayer','adhkar','more','sira','mawarith','hadith','radio'].includes(view))view='home';
+  if(!['home','index','read','search','wird','hifz','prayer','adhkar','more','sira','mawarith','hadith','radio','imsak'].includes(view))view='home';
   $$('section').forEach(x=>x.classList.toggle('on',x.id==='v-'+view));
   document.body.dataset.view=view;$('#hTtl').textContent=TTL[view]||'الوسيلة';$('#hBack').hidden=['home','index','prayer','adhkar','more'].includes(view);
   if(view!=='home'&&view!=='prayer')paintBar();
-  $$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===view||(view==='read'&&a.dataset.v==='index')||(['wird','hifz','search','sira','mawarith','hadith','radio'].includes(view)&&a.dataset.v==='more')));
-  if(view==='home'){renderHome();radHomeUI();$('#homePr').dataset.k='';tick()}
+  $$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===view||(view==='read'&&a.dataset.v==='index')||(['wird','hifz','search','sira','mawarith','hadith','radio'].includes(view)&&a.dataset.v==='more')||(view==='imsak'&&a.dataset.v==='prayer')));
+  if(view==='home'){renderHome();radHomeUI();imHomeUI();$('#homePr').dataset.k='';tick()}
   if(view==='index')renderIndex();
   if(view==='read'){if(mp)openPage(+mp[1]);else if(S.pg)openPageFor(s||cur,m&&m[2]?+m[2]:0);else{curPage=0;openSura(s||cur,m&&m[2]?+m[2]:0)}}
   if(view==='wird')renderWird();
@@ -1033,6 +1066,7 @@ function show(v){
   if(view==='hadith')renderHd();
   if(view==='mawarith')renderMw();
   if(view==='radio')renderRad();
+  if(view==='imsak')renderImsak();
   closeSheet();
   if(view!=='read')scrollTo(0,0);
 }
@@ -1593,7 +1627,7 @@ function renderPrayer(){
   $('#pGrid').innerHTML=Object.keys(PN).map(k=>`<div data-k="${k}"><svg aria-hidden="true"><use href="#p-${k}"/></svg><span>${PN[k]}</span><b>${fmtT(PT[k])}</b></div>`).join('');
   $('#adP').innerHTML=FIVE.map(k=>`<label class="sw"><input type="checkbox" class="chk" data-ad="${k}" ${S.adP[k]?'checked':''}>${PN[k]}</label>`).join('');
   $('#duaAdhan').textContent=DUA_ADHAN;
-  adUI();qibla(L);$('#prSky').dataset.k='';tick();
+  adUI();qibla(L);$('#prSky').dataset.k='';tick();imLinkUI();
 }
 function qibla(L){
   const K=[21.4225,39.8262],dl=K[1]-L.lng,b=fx(at2(sn(dl)*cs(K[0]),cs(L.lat)*sn(K[0])-sn(L.lat)*cs(K[0])*cs(dl)),360);
@@ -1726,6 +1760,47 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&
 document.addEventListener('input',e=>{if(e.target.id==='radQ')renderRad()});
 // لو الإذاعة شغّالة من الخدمة (اتفتح البرنامج تاني) نوريها
 if(rNative())setTimeout(radPollOn,800);
+
+/* ===== إمساكية رمضان: ٣٠ يوم بمواقيت الموقع المختار (تقويم أم القرى) ===== */
+function ramadanDays(tz){const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric',timeZone:tz});
+  const g=d=>{const o={};f.formatToParts(d).forEach(p=>o[p.type]=p.value);return{d:+o.day,m:+o.month,y:parseInt(o.year)}};
+  const n=new Date(),t0=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),12),yest=t0-864e5;let blk=[],yr=0;
+  // أول رمضان آخر يوم فيه لسه ما عدّاش (الحالي أو الجاي)
+  for(let i=-35;i<420;i++){const dt=new Date(t0+i*864e5),x=g(dt);
+    if(x.m===9){if(!blk.length)yr=x.y;blk.push({dt,hd:x.d})}
+    else if(blk.length){if(+blk[blk.length-1].dt>=yest)break;blk=[];yr=0}}
+  return{days:blk,yr}}
+function imCalc(){const L=loc(),{days,yr}=ramadanDays(L.tz),off=+(S.imOff||10);
+  return{L,yr,off,rows:days.map(x=>{const p=parts(L.tz,x.dt),t=ptimes(L,p.year,p.month,p.day,tzOff(L.tz,x.dt));return{...x,t,imsak:t.fajr-off/60,fast:t.maghrib-(t.fajr-off/60)}})}}
+const imDur=h=>{const H=Math.floor(h),M=Math.round((h-H)*60);return ar(H)+' س '+ar(M)+' د'};
+function renderImsak(){const {L,yr,off,rows}=imCalc();if(!rows.length){$('#imTbl').innerHTML='';return}
+  const todayKey=parts(L.tz,new Date()),isT=x=>{const p=parts(L.tz,x.dt);return p.year===todayKey.year&&p.month===todayKey.month&&p.day===todayKey.day};
+  const gF=new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',timeZone:L.tz}),wF=new Intl.DateTimeFormat('ar-EG',{weekday:'long',timeZone:L.tz});
+  $('#imTtl').textContent='إمساكية رمضان '+ar(yr)+' هـ';
+  $('#imSub').textContent=`${L.name} · من ${gF.format(rows[0].dt)} إلى ${gF.format(rows[rows.length-1].dt)} ${rows[rows.length-1].dt.getUTCFullYear().toLocaleString('ar-EG',{useGrouping:false})}`;
+  $('#imCity').innerHTML=CITIES.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')+(S.custom?'<option value="custom">موقعي</option>':'');$('#imCity').value=S.city;
+  $$('#imOff button').forEach(b=>b.classList.toggle('on',+b.dataset.k===off));
+  const C=['imsak','fajr','sunrise','dhuhr','asr','maghrib','isha'],CN={imsak:'الإمساك',fajr:'الفجر',sunrise:'الشروق',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
+  const X=['sunrise','dhuhr','asr'],tf=h=>fmtT(h).replace(/ ([صم])$/,'<small>$1</small>');
+  $('#imTbl').innerHTML=`<thead><tr><th>رمضان</th><th>اليوم</th>${C.map(k=>`<th class="${k==='imsak'||k==='maghrib'?'hl':''} ${X.includes(k)?'x':''}">${CN[k]}${k==='maghrib'?'<br><small>الإفطار</small>':''}</th>`).join('')}<th class="x">ساعات الصيام</th></tr></thead><tbody>`+
+    rows.map(x=>`<tr class="${isT(x)?'td':''}"><td><b>${ar(x.hd)}</b></td><td class="dy">${wF.format(x.dt)}<br><small>${gF.format(x.dt)}</small></td>${C.map(k=>`<td class="${k==='imsak'||k==='maghrib'?'hl':''} ${X.includes(k)?'x':''}">${tf(k==='imsak'?x.imsak:x.t[k])}</td>`).join('')}<td class="x">${imDur(x.fast)}</td></tr>`).join('')+'</tbody>';
+  const t=rows.find(isT),first=rows[0].dt,now=new Date();
+  $('#imToday').innerHTML=t?`<div class="imtd"><div><small>اليوم ${ar(t.hd)} رمضان</small><b>السحور حتى ${fmtT(t.imsak)}</b></div><div><small>موعد الإفطار</small><b>${fmtT(t.t.maghrib)}</b></div><div><small>ساعات الصيام</small><b>${imDur(t.fast)}</b></div></div>`
+    :first>now?`<div class="imtd"><div><small>أول أيام رمضان المتوقع</small><b>${wF.format(first)} ${gF.format(first)}</b></div><div><small>باقي</small><b>${ar(Math.ceil((first-now)/864e5))} يوم</b></div></div>`:'';
+  $('#imSrc').textContent=`المواقيت محسوبة فلكياً لـ«${L.name}» بطريقة ${({egypt:'الهيئة المصرية العامة للمساحة',umm:'أم القرى',mwl:'رابطة العالم الإسلامي',karachi:'جامعة العلوم الإسلامية بكراتشي',isna:'أمريكا الشمالية'})[S.method||L.m]||'الحساب الفلكي'}، والإمساك قبل الفجر بـ ${ar(off)} دقائق. أيام الشهر حسب تقويم أم القرى، وقد يختلف أول الشهر يوماً حسب رؤية الهلال.`;
+  const tr=$('#imTbl tr.td');if(tr&&!imsakScrolled){imsakScrolled=1;setTimeout(()=>tr.scrollIntoView({block:'center'}),100)}}
+let imsakScrolled=0;
+function imInfo(){try{const {rows}=imCalc();if(!rows.length)return null;const now=new Date(),first=rows[0].dt,last=rows[rows.length-1].dt,days=Math.ceil((first-now)/864e5);return{rows,days,during:now>=new Date(first-864e5/2)&&now<=new Date(+last+864e5/2)}}catch(e){return null}}
+function imLinkUI(){const a=$('#imLnk');if(!a)return;const i=imInfo();const m=$('#mImsak');
+  a.innerHTML=`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M27 6a15 15 0 1 0 7 21A12 12 0 1 1 27 6z" fill="currentColor"/></svg><b>إمساكية رمضان</b><span>${i?i.during?'اضغط لمواعيد السحور والإفطار':'رمضان بعد '+ar(Math.max(0,i.days))+' يوم':''}</span>`;
+  if(m)m.textContent=i&&!i.during?'بعد '+ar(Math.max(0,i.days))+' يوم':''}
+function imHomeUI(){const a=$('#imHome');if(!a)return;const i=imInfo();const show=i&&(i.during||i.days<=30);a.hidden=!show;if(!show)return;
+  const L=loc(),t=i.rows.find(x=>{const p=parts(L.tz,x.dt),q=parts(L.tz,new Date());return p.day===q.day&&p.month===q.month});
+  a.innerHTML=`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M27 6a15 15 0 1 0 7 21A12 12 0 1 1 27 6z" fill="currentColor"/></svg><b>${t?'رمضان كريم — اليوم '+ar(t.hd):'رمضان بعد '+ar(Math.max(0,i.days))+' يوم'}</b><span>${t?'الإمساك '+fmtT(t.imsak)+' · الإفطار '+fmtT(t.t.maghrib):'افتح الإمساكية'}</span>`}
+$('#imCity').onchange=e=>{S.city=e.target.value;S.method='';save();renderImsak()};
+$('#imGps').onclick=()=>$('#gpsBtn').click();
+$('#imOff').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.imOff=+b.dataset.k;save();renderImsak()};
+$('#imPrint').onclick=()=>{try{window.print()}catch(e){toast('الطباعة مش متاحة هنا')}};
 
 function adChk(){const box=$('#adChk');if(!box)return;if(!APP||!S.adOn||!WasilaAndroid.adhanStatus){box.hidden=true;return}
   let st={};try{st=JSON.parse(WasilaAndroid.adhanStatus())}catch(e){}
@@ -1922,7 +1997,7 @@ $('#gpsBtn').onclick=()=>{
   toast('جارٍ تحديد موقعك…');
   navigator.geolocation.getCurrentPosition(p=>{
     let tz='UTC';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
-    S.custom={name:'موقعي',lat:+p.coords.latitude.toFixed(4),lng:+p.coords.longitude.toFixed(4),tz,m:'mwl'};S.city='custom';S.method='';save();renderPrayer();toast('تم تحديد موقعك');
+    S.custom={name:'موقعي',lat:+p.coords.latitude.toFixed(4),lng:+p.coords.longitude.toFixed(4),tz,m:'mwl'};S.city='custom';S.method='';save();renderPrayer();if(document.body.dataset.view==='imsak')renderImsak();toast('تم تحديد موقعك');
   },()=>toast('لم يُسمح بالوصول للموقع'),{enableHighAccuracy:false,timeout:15000,maximumAge:3600000});
 };
 let compOn=false,hd=null;
