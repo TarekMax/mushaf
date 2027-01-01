@@ -941,7 +941,7 @@ body.pgfix:not(.zen) .qp{max-width:var(--pgW,100%)!important}
     <div class="sw2"><span>شكل صفحات المصحف</span><div class="seg" id="psSeg"><button data-k="qcf">مصحف المدينة</button><button data-k="blue">الأزرق</button><button data-k="text">خط عادي</button></div></div>
     <div class="sw2"><span>المصحف بدون إنترنت</span><div style="display:grid;gap:6px;justify-items:start"><button class="btn" id="qDl">تحميل خطوط المصحف كاملة (حوالي ٣٧ ميجا)</button><progress id="qDlBar" max="48" value="0" hidden style="width:100%"></progress></div></div>
     <div class="sw2"><span>تقليب صفحات المصحف</span><div class="seg" id="flSeg"><button data-k="curl">ورق حقيقي</button><button data-k="simple">بسيط</button></div></div>
-    <div class="sw2" id="wlRow" hidden><span>تصميم الويدجت</span><div class="seg" id="wlSeg"><button data-k="blue">المصحف الأزرق</button><button data-k="sky">السماء الحية</button></div></div>
+    <div class="sw2" id="wlRow" hidden><span>تصميم الويدجت</span><div class="seg" id="wlSeg"><button data-k="sky">شاشة الصلاة</button><button data-k="blue">المصحف الأزرق</button></div></div>
     <div class="sw2" id="wRow" hidden><span>شكل الويدجت</span><div class="seg" id="wSeg"><button data-k="solid">معتم</button><button data-k="glass">نصف شفاف</button><button data-k="clear">شفاف</button></div></div>
     <div class="sw2"><span>التفسير بدون إنترنت</span><button class="btn" id="tafDl">تنزيل التفسير الميسّر كاملًا</button></div>
   </div>
@@ -997,7 +997,7 @@ if(!S.pgDef2){S.pgDef2=1;S.pgStyle='qcf';if(!S.lang)S.pg=true;if(!S.flip)S.flip=
 // مع كل فتح جديد للبرنامج: المصحف يرجع للشكل الأزرق وحجم الخط ولون الصفحة الافتراضيين
 S.pgStyle='blue';S.fs=def.fs;S.read='auto';try{localStorage.setItem('mushaf1',JSON.stringify(S))}catch(e){}
 const APP=typeof window.WasilaAndroid!=='undefined';
-const syncApp=()=>{if(APP)try{WasilaAndroid.sync(JSON.stringify({city:S.city,custom:S.custom,method:S.method,asr:S.asr,adOn:S.adOn,adP:S.adP,adV:S.adV||'refaat',pre:!!S.pre,wStyle:S.wStyle||'solid',wLook:S.wLook||'blue',th:S.th||''}))}catch(e){}};
+const syncApp=()=>{if(APP)try{WasilaAndroid.sync(JSON.stringify({city:S.city,custom:S.custom,method:S.method,asr:S.asr,adOn:S.adOn,adP:S.adP,adV:S.adV||'refaat',pre:!!S.pre,wStyle:S.wStyle||'solid',wLook:S.wLook||'sky',th:S.th||''}))}catch(e){}};
 const save=()=>{try{localStorage.setItem('mushaf1',JSON.stringify(S))}catch(e){}syncApp()};
 const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1800)};
 const juzOf=(s,a)=>{let j=1;JUZ.forEach((p,i)=>{if(s>p[0]||(s===p[0]&&a>=p[1]))j=i+1});return j};
@@ -1690,7 +1690,8 @@ function radBarUI(){const bar=$('#radBar');if(!bar)return;const c=RAD.cur;bar.hi
 function radUI(){radBarUI();radHomeUI();if(document.body.dataset.view==='radio')renderRad()}
 function radFind(u){return radAll().find(s=>s.u===u)||(RAD.cur&&RAD.cur.u===u?RAD.cur:null)}
 function radPlay(s){if(!s)return;RAD.cur=s;RAD.st='load';S.radLast=s;save();
-  if(rNative()){try{WasilaAndroid.radioPlay(s.u,s.n)}catch(e){}radPollOn()}
+  let nat=false;if(rNative()){try{nat=WasilaAndroid.radioPlay(s.u,s.n)!==false}catch(e){}}
+  if(nat)radPollOn();
   else{if(!rAud){rAud=new Audio();rAud.preload='none';
       rAud.addEventListener('playing',()=>{RAD.st='play';radUI()});rAud.addEventListener('waiting',()=>{if(RAD.st!=='idle'){RAD.st='load';radUI()}});
       rAud.addEventListener('error',()=>{if(RAD.st!=='idle'){RAD.st='err';radUI();toast('تعذّر تشغيل الإذاعة — تأكد من الإنترنت')}});}
@@ -1698,7 +1699,7 @@ function radPlay(s){if(!s)return;RAD.cur=s;RAD.st='load';S.radLast=s;save();
     if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:s.n,artist:'الوسيلة — بث مباشر',artwork:[{src:'/icon-512.png',sizes:'512x512',type:'image/png'}]});
       navigator.mediaSession.setActionHandler('pause',()=>radPause());navigator.mediaSession.setActionHandler('play',()=>radPlay(RAD.cur));navigator.mediaSession.setActionHandler('stop',()=>radStop())}catch(e){}}}
   radUI()}
-function radPause(){if(rNative()){try{WasilaAndroid.radioStop()}catch(e){}}else if(rAud){rAud.pause();rAud.removeAttribute('src');rAud.load()}RAD.st='idle';radSleep(0,true);radUI()}
+function radPause(){if(rNative()){try{WasilaAndroid.radioStop()}catch(e){}}if(rAud){try{rAud.pause();rAud.removeAttribute('src');rAud.load()}catch(e){}}RAD.st='idle';radSleep(0,true);radUI()}
 function radStop(){radPause();RAD.cur=null;radUI()}
 function radToggle(){if(!RAD.cur)return radPlay(S.radLast||R_LIVE[0]);if(RAD.st==='play'||RAD.st==='load')radPause();else radPlay(RAD.cur)}
 function radSleep(m,quiet){clearTimeout(rSleepT);RAD.sleepMin=m;RAD.sleepAt=m?Date.now()+m*6e4:0;
@@ -1908,7 +1909,7 @@ document.addEventListener('click',async e=>{
 });
 function renderMore(){
   applyTheme();renderInstall();
-  $('#wRow').hidden=!APP;$('#wlRow').hidden=!APP;$$('#wlSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===(S.wLook||'blue')));$$('#flSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===(S.flip||'curl')));$$('#tjSeg button').forEach(b=>{b.classList.toggle('on',b.dataset.k===tjMode());if(b.classList.contains('hovOnly'))b.hidden=!HOV});$$('#wSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===(S.wStyle||'solid')));
+  $('#wRow').hidden=!APP;$('#wlRow').hidden=!APP;$$('#wlSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===(S.wLook||'sky')));$$('#flSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===(S.flip||'curl')));$$('#tjSeg button').forEach(b=>{b.classList.toggle('on',b.dataset.k===tjMode());if(b.classList.contains('hovOnly'))b.hidden=!HOV});$$('#wSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===(S.wStyle||'solid')));
   $('#mWird').textContent=S.plan?ar(S.plan.days)+' يومًا':'';
   $('#mHifz').textContent=ar(Object.values(S.hifz).filter(Boolean).length)+' سورة';
   applyFs();
